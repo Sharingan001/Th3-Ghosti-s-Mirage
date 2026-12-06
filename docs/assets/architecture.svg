@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 410" width="1160" height="410" role="img" aria-label="Th3 Ghosti'S Mirage System Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a13"/>
+      <stop offset="100%" stop-color="#0d1323"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00f0ff"/>
+    </marker>
+    <marker id="arrowPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ff2a6d"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#39ff14"/>
+    </marker>
+  </defs>
+
+  <rect width="1160" height="410" rx="14" fill="url(#archBg)" stroke="#00f0ff" stroke-opacity="0.25"/>
+  <text x="34" y="38" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.6">
+    SYSTEM TOPOLOGY &amp; DATA FLOW // WAITRESS :3001 &lt;-&gt; ENDPOINT :8443 &lt;-&gt; ANDROID CLIENT
+  </text>
+
+  <!-- Tier 1: Mirage Web Console -->
+  <g transform="translate(34,64)">
+    <rect width="310" height="292" rx="12" fill="#10182b" stroke="#00f0ff" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect width="310" height="38" rx="12" fill="#00f0ff" fill-opacity="0.12"/>
+    <text x="16" y="24" fill="#00f0ff" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">1. WAITRESS WEB CONSOLE (:3001)</text>
+    <g fill="#d5e2f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">
+      <text x="16" y="64" font-weight="700" fill="#ffffff">builder-win/app.py</text>
+      <text x="16" y="88">• /login       Mirage Access Gate</text>
+      <text x="16" y="110">• /            APK Builder Studio</text>
+      <text x="16" y="132">• /artifacts   Compiled APKs &amp; Jobs</text>
+      <text x="16" y="154">• /clients     Node Fleet &amp; Inspector</text>
+      <text x="16" y="176">• /endpoint    :8443 Policy &amp; AES Config</text>
+      <text x="16" y="198">• /injections  HTML View Templates</text>
+      <text x="16" y="220">• /logs        Filtered Stream Console</text>
+      <text x="16" y="242">• /dropper     Staged Wrapper Studio</text>
+      <text x="16" y="264">• /admin       Operator Access</text>
+    </g>
+    <text x="16" y="282" fill="#8b9bb4" font-family="ui-monospace, Menlo, monospace" font-size="11">mirage.css + mirage.js Kinetic FX</text>
+  </g>
+
+  <!-- Tier 2: Endpoint Controller -->
+  <g transform="translate(425,64)">
+    <rect width="310" height="292" rx="12" fill="#121728" stroke="#ff2a6d" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect width="310" height="38" rx="12" fill="#ff2a6d" fill-opacity="0.14"/>
+    <text x="16" y="24" fill="#ff7ca3" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">2. ENDPOINT CONTROLLER (:8443)</text>
+    <g fill="#d5e2f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">
+      <text x="16" y="64" font-weight="700" fill="#ffffff">builder-win/endpoint_server.py (WSL2)</text>
+      <text x="16" y="88">• Engine.IO v3 + Socket.IO Transport</text>
+      <text x="16" y="110">• AES-256-CBC Payload Codec</text>
+      <text x="16" y="132">• MAX_SESSIONS = 500, TTL = 120s</text>
+      <text x="16" y="154">• 20s Background Session Reaper</text>
+      <text x="16" y="176">• Debounced State Flush (2s Interval)</text>
+      <text x="16" y="198">• Per-UID Dataset Offload (datasets.json)</text>
+      <text x="16" y="220">• HTML View Store (_injections/)</text>
+      <text x="16" y="242">• Runtime Clipper + Policy Dispatch</text>
+      <text x="16" y="264">• Bounded Log Rotation (2 MiB Cap)</text>
+    </g>
+    <text x="16" y="282" fill="#8b9bb4" font-family="ui-monospace, Menlo, monospace" font-size="11">Control APIs -&gt; 127.0.0.1:8443</text>
+  </g>
+
+  <!-- Tier 3: Android Target & Build Pipeline -->
+  <g transform="translate(816,64)">
+    <rect width="310" height="154" rx="12" fill="#101a24" stroke="#39ff14" stroke-opacity="0.6" stroke-width="1.5"/>
+    <rect width="310" height="36" rx="12" fill="#39ff14" fill-opacity="0.12"/>
+    <text x="16" y="23" fill="#39ff14" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700">3. ANDROID CLIENT (mmm_34)</text>
+    <g fill="#d5e2f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
+      <text x="16" y="58">• IOSocketyt.kt (Socket.IO + HTTP)</text>
+      <text x="16" y="79">• AccessibilityServiceQ.kt (Views + Clip)</text>
+      <text x="16" y="100">• SharedPreferencesssfd.kt (Runtime Cfg)</text>
+      <text x="16" y="121">• CommandServicedas.kt (Bounded Loop)</text>
+      <text x="16" y="142" fill="#8b9bb4" font-family="ui-monospace, Menlo, monospace" font-size="11">Target SDK 34 · Android 8–16 Ready</text>
+    </g>
+
+    <rect y="174" width="310" height="118" rx="12" fill="#151822" stroke="#ffbe0b" stroke-opacity="0.55" stroke-width="1.5"/>
+    <rect y="174" width="310" height="34" rx="12" fill="#ffbe0b" fill-opacity="0.12"/>
+    <text x="16" y="196" fill="#ffbe0b" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">4. WSL2 GRADLE BUILD PIPELINE</text>
+    <g fill="#d5e2f5" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
+      <text x="16" y="228">• build.php &amp; dropper.php Isolated Jobs</text>
+      <text x="16" y="249">• JVM Cap: -Xmx1280m, Metaspace 384m</text>
+      <text x="16" y="270">• Workers Capped: org.gradle.workers.max=2</text>
+    </g>
+  </g>
+
+  <!-- Connector Arrows -->
+  <line x1="344" y1="160" x2="420" y2="160" stroke="#00f0ff" stroke-width="2" marker-end="url(#arrowCyan)" marker-start="url(#arrowCyan)"/>
+  <text x="352" y="148" fill="#00f0ff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">HTTP Proxy</text>
+
+  <line x1="735" y1="142" x2="811" y2="142" stroke="#39ff14" stroke-width="2" marker-end="url(#arrowGreen)" marker-start="url(#arrowGreen)"/>
+  <text x="744" y="130" fill="#39ff14" font-family="ui-monospace, Menlo, monospace" font-size="10.5">WS / AES</text>
+
+  <path d="M 189 356 L 189 384 L 971 384 L 971 360" fill="none" stroke="#ffbe0b" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowPink)"/>
+  <text x="488" y="376" fill="#ffbe0b" font-family="ui-monospace, Menlo, monospace" font-size="11">
+    Isolated Job Staging (/execute -&gt; build.php -&gt; output/apklist)
+  </text>
+</svg>

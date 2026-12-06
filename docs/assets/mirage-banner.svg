@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Th3 Ghosti'S Mirage Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070e"/>
+      <stop offset="50%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#060812"/>
+    </linearGradient>
+    <linearGradient id="cyanMagenta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="50%" stop-color="#e6edf7"/>
+      <stop offset="100%" stop-color="#ff2a6d"/>
+    </linearGradient>
+    <linearGradient id="pulseLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#00f0ff" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#ff2a6d" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ff2a6d" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00f0ff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="300" rx="16" fill="url(#bgGrad)"/>
+  <rect width="1200" height="300" rx="16" fill="url(#grid)"/>
+
+  <!-- Atmospheric Glow Orbs -->
+  <circle cx="210" cy="70" r="140" fill="#00f0ff" fill-opacity="0.08"/>
+  <circle cx="990" cy="230" r="160" fill="#ff2a6d" fill-opacity="0.08"/>
+
+  <!-- Outer Frame Borders & Corner Brackets -->
+  <rect x="14" y="14" width="1172" height="272" rx="12" fill="none" stroke="#00f0ff" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M 14 54 L 14 26 Q 14 14 26 14 L 58 14" fill="none" stroke="#00f0ff" stroke-width="3"/>
+  <path d="M 1142 14 L 1174 14 Q 1186 14 1186 26 L 1186 54" fill="none" stroke="#ff2a6d" stroke-width="3"/>
+  <path d="M 14 246 L 14 274 Q 14 286 26 286 L 58 286" fill="none" stroke="#ff2a6d" stroke-width="3"/>
+  <path d="M 1142 286 L 1174 286 Q 1186 286 1186 274 L 1186 246" fill="none" stroke="#00f0ff" stroke-width="3"/>
+
+  <!-- Telemetry Signal Arc (Right Visual Graphic) -->
+  <g transform="translate(990,150)" opacity="0.9">
+    <circle r="78" fill="none" stroke="#00f0ff" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="56" fill="none" stroke="#ff2a6d" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="14 8">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="32" fill="#0d1326" stroke="#00f0ff" stroke-width="2" filter="url(#glow)"/>
+    <path d="M -14 0 L -4 10 L 16 -12" fill="none" stroke="#39ff14" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="-78" r="4" fill="#00f0ff"/>
+    <circle cx="56" cy="0" r="4" fill="#ff2a6d"/>
+  </g>
+
+  <!-- Kicker Pill -->
+  <rect x="64" y="54" width="338" height="26" rx="13" fill="#00f0ff" fill-opacity="0.10" stroke="#00f0ff" stroke-opacity="0.45"/>
+  <text x="82" y="71" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2.2">SYSTEMS ARCHITECTURE // ANDROID + CONSOLE</text>
+
+  <!-- Glitch Chromatic Main Title -->
+  <text x="67" y="148" fill="#ff2a6d" fill-opacity="0.72" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="2">TH3 GHOSTI&apos;S MIRAGE</text>
+  <text x="61" y="146" fill="#00f0ff" fill-opacity="0.78" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="2">TH3 GHOSTI&apos;S MIRAGE</text>
+  <text x="64" y="147" fill="url(#cyanMagenta)" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="56" font-weight="900" letter-spacing="2">TH3 GHOSTI&apos;S MIRAGE</text>
+
+  <!-- Subtitle -->
+  <text x="66" y="186" fill="#a9bad4" font-family="Segoe UI, system-ui, -apple-system, sans-serif" font-size="18" font-weight="500">
+    Multi-Page Operations Console · WSL2 Android Gradle Pipeline · Bounded Socket.IO Endpoint (:8443)
+  </text>
+
+  <!-- Feature Badges Row -->
+  <g transform="translate(64,214)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700">
+    <rect x="0" y="0" width="136" height="28" rx="6" fill="#0e1628" stroke="#00f0ff" stroke-opacity="0.5"/>
+    <text x="14" y="18" fill="#00f0ff">ANDROID 8 - 16</text>
+
+    <rect x="148" y="0" width="138" height="28" rx="6" fill="#0e1628" stroke="#ff2a6d" stroke-opacity="0.5"/>
+    <text x="164" y="18" fill="#ff7ca3">AES-256-CBC</text>
+
+    <rect x="298" y="0" width="154" height="28" rx="6" fill="#0e1628" stroke="#39ff14" stroke-opacity="0.5"/>
+    <text x="312" y="18" fill="#39ff14">9 CONSOLE PAGES</text>
+
+    <rect x="464" y="0" width="184" height="28" rx="6" fill="#0e1628" stroke="#ffbe0b" stroke-opacity="0.5"/>
+    <text x="478" y="18" fill="#ffbe0b">BOUNDED MEMORY CAP</text>
+  </g>
+
+  <!-- Animated Bottom Scan Bar -->
+  <rect x="64" y="264" width="1072" height="2.5" rx="1" fill="#1b263b"/>
+  <rect x="64" y="264" width="320" height="2.5" rx="1" fill="url(#pulseLine)">
+    <animate attributeName="x" values="64;816;64" dur="4.5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
