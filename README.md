@@ -108,10 +108,10 @@ Implemented cleanly with zero external runtime frameworks in [mirage.css](builde
 
 ### Launch Console & Endpoint Controller
 
-From Windows (`D:\src-core\builder-win`):
+From the repository root (`Th3-Ghosti-s-Mirage/`):
 
 ```powershell
-python D:\src-core\builder-win\app.py
+python builder-win/app.py
 ```
 
 - **Web Console**: `http://127.0.0.1:3001` (configurable via `BUILDER_HOST`, `BUILDER_PORT`, `BUILDER_THREADS`).
@@ -121,7 +121,7 @@ python D:\src-core\builder-win\app.py
 ### Health & Syntax Verification
 
 ```powershell
-python -m py_compile D:\src-core\builder-win\app.py D:\src-core\builder-win\endpoint_server.py
+python -m py_compile builder-win/app.py builder-win/endpoint_server.py
 Invoke-RestMethod -Uri http://127.0.0.1:3001/health
 ```
 
@@ -130,21 +130,57 @@ Invoke-RestMethod -Uri http://127.0.0.1:3001/health
 ## Repository Layout
 
 ```text
-D:\src-core\
+Th3-Ghosti-s-Mirage/
 ├── .gitignore                        # Excludes build caches, apks, jars, keystores, logs & runtime state
+├── AGENTS.md                         # Workspace engineering specification & rules
+├── ARCHITECTURE.md                   # Core architecture notes
 ├── README.md                         # Project documentation & visual architecture
-├── docs/assets/
-│   ├── mirage-banner.svg             # Hero SVG graphic
-│   └── architecture.svg              # 3-tier system topology graphic
+├── analyze_builderhook.py            # Builder hook & pipeline diagnostic analyzer
+├── purge_blocks.py / .bat            # Workspace block sanitization utility
+├── universal_shield.py / .bat        # Universal shield utility scripts
+├── r.txt                             # Protocol task queue manifest
+├── docs/
+│   └── assets/
+│       ├── architecture.svg          # 3-tier system topology graphic
+│       └── mirage-banner.svg         # Hero SVG banner graphic
 └── builder-win/
-    ├── app.py                        # Waitress/Flask server, auth, input validation & proxy APIs
+    ├── app.py                        # Waitress/Flask server (:3001), auth, validation & proxy APIs
     ├── endpoint_server.py            # Memory-bounded Engine.IO v3 + AES-256-CBC server (:8443)
+    ├── test_server.py                # Standalone endpoint harness script
     ├── build.php / dropper.php       # Isolated APK compilation & packaging scripts
-    ├── apk/                          # Android Gradle modules (mmm_28, mmm_32, mmm_34, source)
-    ├── templates/                    # Multi-page Jinja2 templates (base, login, index, artifacts, clients, endpoint, injections, logs, dropper, admin_panel)
+    ├── build.gradle / proguard-rules.pro
+    ├── addwaitview.py / ch_cis.py / changer.py / ingore_debug.py  # Build helper scripts
+    ├── apktool / builder.service / install.sh
+    ├── CONNECTIVITY_AUDIT.md / UPGRADE_RESEARCH.md
+    ├── buildinjgr/                   # Auxiliary injector build module (app/, bot/, cfg/, gradle.properties)
+    ├── apk/
+    │   ├── mmm_34/                   # Active Android 14 (SDK 34) module + bounded Service/Clipper runtime
+    │   ├── mmm_32/                   # Android 12 (SDK 32) Gradle module
+    │   ├── mmm_28/                   # Android 9 (SDK 28) Gradle module
+    │   ├── source/                   # Upstream Kotlin/Gradle reference module
+    │   ├── kotlin/                   # Shared Kotlin module sources
+    │   ├── fud/                      # Smali obfuscation/stub resources
+    │   └── icons/                    # Preset launcher icon pack
+    ├── templates/
+    │   ├── base.html                 # Unified Th3 Ghosti'S Mirage navigation shell
+    │   ├── login.html                # Kinetic glitch login portal (/login)
+    │   ├── index.html                # APK Builder Studio (/)
+    │   ├── artifacts.html            # Compiled APKs & Build Job History (/artifacts)
+    │   ├── clients.html              # Client Nodes Fleet & Inspector (/clients)
+    │   ├── endpoint.html             # Endpoint Control (:8443) & Clipper Policy (/endpoint)
+    │   ├── injections.html           # HTML View Templates & Live Preview (/injections)
+    │   ├── logs.html                 # Filtered Endpoint Telemetry Stream (/logs)
+    │   ├── dropper.html              # Mirage Wrapper Studio (/dropper)
+    │   ├── goldencryptdropper.html   # Legacy wrapper template reference
+    │   └── admin_panel.html          # Operator Access Panel (/admin)
     └── assets/
         ├── css/                      # app.css, ui.css, mirage.css
-        └── js/                       # app.js, clients.js, mirage.js
+        ├── js/                       # app.js, clients.js, mirage.js
+        ├── img/                      # hook.svg
+        ├── fonts/ / fontawesome/     # Typography & icon webfonts
+        ├── icons/ / iconslogin/ / icontwo/ / iconthree/
+        ├── disable.png
+        └── login_sd.mp4              # Login backdrop media
 ```
 
 > **Git SHA-256 Note**: This repository is initialized with `--object-format=sha256` to match the GitHub remote (`object-format=sha256`). Use Git `>= 2.43` when cloning or pushing.
