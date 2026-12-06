@@ -28,22 +28,22 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Op as Operator Browser (:3001)
-    participant Web as Waitress / Flask (app.py)
-    participant EP as Endpoint Controller (:8443)
-    participant And as Android Client (mmm_34)
+    participant Op as Operator Browser
+    participant Web as Waitress Console
+    participant EP as Endpoint Controller
+    participant Client as Android Client
     participant WSL as WSL2 Gradle Runner
 
-    Op->>Web: POST /login & configure build / runtime policy
-    Web->>WSL: Stage isolated job & execute build.php
-    WSL-->>Web: Output signed APK -> output/apklist
-    And->>EP: Engine.IO v3 + AES-256-CBC (register / updateSubInfo)
-    EP->>EP: Offload heavy datasets -> client_data/<uid>/datasets.json
-    EP-->>And: Push matched view templates (updateInjections / downloadInjections)
+    Op->>Web: Configure build or runtime policy (:3001)
+    Web->>WSL: Stage isolated job and run build.php
+    WSL-->>Web: Output signed APK to output/apklist
+    Client->>EP: Connect Engine.IO v3 + AES-256-CBC (:8443)
+    EP->>EP: Offload heavy datasets to client_data/uid/datasets.json
+    EP-->>Client: Sync matched templates (updateInjections / downloadInjections)
     Op->>Web: Dispatch command or global policy (/clients, /endpoint)
     Web->>EP: Proxy HTTP control API (:8443)
-    EP-->>And: Real-time command frame via Socket.IO
-    And-->>EP: Structured telemetry response (apps, logs, status)
+    EP-->>Client: Deliver command frame via Socket.IO
+    Client-->>EP: Return telemetry payload (apps, logs, status)
 ```
 
 ---
