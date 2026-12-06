@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+{% set active_tab = "builder" %}
+
+{% block title %}Builder Studio — Th3 Ghosti'S Mirage{% endblock %}
+{% block header_title %}APK Builder Studio{% endblock %}
+{% block header_heading %}APK Builder Studio{% endblock %}
+{% block header_subtitle %}Staging Assets, Manifest Packaging, ObsufAPK &amp; Build Pipeline{% endblock %}
+
+{% block content %}
+<div class="builder container">
+    <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data">
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-upload"></i> Upload</span>
+                </div>
+            </div>
+            <div class="col-lg-4 col-upload">
+                <span class="upload-label">Icon PNG</span>
+                <input id="icon" name="icon" type="file" class="input-file" accept="image/png">
+                <label for="icon" class="input-upload button">
+                    <span><i class="icon-icon"></i> Select icon</span>
+                </label>
+                <div class="selected-file"></div>
+            </div>
+            <div class="col-lg-4 col-upload">
+                <span class="upload-label">HTML Window</span>
+                <input id="htmlaccessibility" name="htmlaccessibility" type="file" class="input-file" accept="text/html">
+                <label for="htmlaccessibility" class="input-upload button">
+                    <span><i class="icon-html"></i> Select HTML</span>
+                </label>
+                <div class="selected-file"></div>
+            </div>
+            <div class="col-lg-4 col-upload">
+                <span class="upload-label">HTML PopupWindow</span>
+                <input id="htmlpopup" name="htmlpopup" type="file" class="input-file" accept="text/html">
+                <label for="htmlpopup" class="input-upload button">
+                    <span><i class="icon-html"></i> Select HTML</span>
+                </label>
+                <div class="selected-file"></div>
+            </div>
+        </div>
+        <div class="builder-footer">
+            <button class="button button-lg" type="submit">
+                <i class="icon-upload3"></i> Upload
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="builder container">
+    <form id="executeForm" action="/execute" method="get">
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-general"></i> Config APK</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-earth"></i> URL-IRC-Chat</label>
+                    <input class="input-style" name="ircserver" type="text" placeholder="0.0.0.0:3434">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-key"></i> Backend encryption key</label>
+                    <input class="input-style" name="keybackend" type="text" placeholder="Backend Key">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-vector"></i> InitialVector</label>
+                    <input class="input-style" name="vector" type="text" placeholder="InitialVector">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-terminal"></i> Application name</label>
+                    <input class="input-style" name="nameapp" type="text" placeholder="Application">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-access"></i> Accessibility Service name</label>
+                    <input class="input-style" name="accessibilityname" type="text" placeholder="Accessibility Service">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-tag"></i> Tag</label>
+                    <input class="input-style" name="tag" type="text" placeholder="tag">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-tag"></i> Version App</label>
+                    <input class="input-style" name="versionapk" type="text" placeholder="1.5">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label" for="whitapp"><i class="icon-terminal"></i> White app (OpenAPP)</label>
+                    <select name="select" id="whitapp" class="input-style">
+                        <option value="">Disable</option>
+                        <option value="org.telegram.messenger">Telegram</option>
+                        <option value="com.facebook.katana">Facebook</option>
+                        <option value="com.instagram.android">Instagram</option>
+                        <option value="com.android.chrome">Chrome</option>
+                        <option value="com.google.android.youtube">Youtube</option>
+                        <option value="com.whatsapp">Whatsapp</option>
+                        <option value="com.google.android.contacts">Contacts Google</option>
+                        <option value="com.google.android.gm">Google Service</option>
+                        <option value="com.android.vending">Google Play</option>
+                        <option value="com.zhiliaoapp.musically">TikTok</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-power"></i> Clipper</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label">Ethereum</label>
+                    <input class="input-style" name="ethereumclip" type="text" placeholder="0x3Cf7d4A8D30035Af83058371f0C6D4369B5024Ca">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label">BitCoin</label>
+                    <input class="input-style" name="bitcoinclip" type="text" placeholder="bc1ql34xd8ynty3myfkwaf8jqeth0p4fxkxg673vlf">
+                </div>
+            </div>
+        </div>
+
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-file-empty"></i> Package APP</span>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-el">
+                    <label class="input-label">com.</label>
+                    <input class="input-style" name="chagnepackagezero" type="text" placeholder="com">
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-el">
+                    <label class="input-label">tencent.</label>
+                    <input class="input-style" name="chagnepackagetwo" type="text" placeholder="tencent">
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-el">
+                    <label class="input-label">mm</label>
+                    <input class="input-style" name="chagnepackageone" type="text" placeholder="mm">
+                </div>
+            </div>
+        </div>
+
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-gears"></i> Build parameters</span>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <label class="label-checkbox">
+                    <input name="ignore_debug" type="checkbox" class="input-checkbox" value="3">
+                    <span class="input-checkbox-status"></span>
+                    <span>Ignore emulators debuggers</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_cis" type="checkbox" class="input-checkbox" value="4">
+                    <span class="input-checkbox-status"></span>
+                    <span>Ignore CIS</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="securedropper" type="checkbox" class="input-checkbox" value="76">
+                    <span class="input-checkbox-status"></span>
+                    <span>SecureDropper (CraxsRAT) (Not support on Package APP Change)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="addwaitview" type="checkbox" class="input-checkbox" value="2">
+                    <span class="input-checkbox-status"></span>
+                    <span>Add wait overlay</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="build_inj" type="checkbox" class="input-checkbox" value="1">
+                    <span class="input-checkbox-status"></span>
+                    <span>Build for Injector</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="package_xiaomi" type="checkbox" class="input-checkbox" value="66">
+                    <span class="input-checkbox-status"></span>
+                    <span>Build package for Xiaomi (Cannot enable Package APP Change)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="changepackageapp" type="checkbox" class="input-checkbox" value="83">
+                    <span class="input-checkbox-status"></span>
+                    <span>Package APP Change (Cannot enable Build package for Xiaomi)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="changaccessibilityfile" type="checkbox" class="input-checkbox" value="124539">
+                    <span class="input-checkbox-status"></span>
+                    <span>Change AccessibilityService File (New/Updated)</span>
+                </label>
+            </div>
+            <div class="col-lg-3">
+                <label class="label-checkbox">
+                    <input name="obsufapk" type="checkbox" class="input-checkbox" value="47" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>ObsufAPK</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="apkprotect" type="checkbox" class="input-checkbox" value="123">
+                    <span class="input-checkbox-status"></span>
+                    <span>APK (Refactors obfuscated resource names)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="apkprotecttwo" type="checkbox" class="input-checkbox" value="256">
+                    <span class="input-checkbox-status"></span>
+                    <span>APK (Protect APK), not compatible with ObsufAPK</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="cryptapk" type="checkbox" class="input-checkbox" value="162">
+                    <span class="input-checkbox-status"></span>
+                    <span>Crypt (Add garbage)</span>
+                </label>
+            </div>
+            <div class="col-lg-3">
+                <label class="label-checkbox">
+                    <input name="appcrt" type="radio" class="input-checkbox" value="" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>Custom App Metadata (Default)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="appcrt" type="radio" class="input-checkbox" value="4333">
+                    <span class="input-checkbox-status"></span>
+                    <span>TikTok (preset metadata)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="appcrt" type="radio" class="input-checkbox" value="4340">
+                    <span class="input-checkbox-status"></span>
+                    <span>Chrome (preset metadata)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="appcrt" type="radio" class="input-checkbox" value="4350">
+                    <span class="input-checkbox-status"></span>
+                    <span>Instagram (preset metadata)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="appcrt" type="radio" class="input-checkbox" value="4360">
+                    <span class="input-checkbox-status"></span>
+                    <span>Pornhub (preset metadata)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="appcrt" type="radio" class="input-checkbox" value="4370">
+                    <span class="input-checkbox-status"></span>
+                    <span>ES File Explorer (preset metadata)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="appcrt" type="radio" class="input-checkbox" value="4380">
+                    <span class="input-checkbox-status"></span>
+                    <span>CCleaner (preset metadata)</span>
+                </label>
+            </div>
+            <div class="col-lg-3">
+                <label class="label-checkbox">
+                    <input name="sdkmmm" type="radio" class="input-checkbox" value="858822">
+                    <span class="input-checkbox-status"></span>
+                    <span>SDK (Android 8 - 9)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="sdkmmm" type="radio" class="input-checkbox" value="343534">
+                    <span class="input-checkbox-status"></span>
+                    <span>SDK (Android 10 - 12)</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="sdkmmm" type="radio" class="input-checkbox" value="549539" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>SDK (Android 11 - 16)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-equalizer2"></i> ObsufAPK-Control</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <label class="label-checkbox">
+                    <input name="ch_DebugRemoval" type="checkbox" class="input-checkbox" value="10" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>DebugRemoval</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_Goto" type="checkbox" class="input-checkbox" value="11" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>GoTo</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_LibEncryption" type="checkbox" class="input-checkbox" value="18" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>LibEncryption</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_CallIndirection" type="checkbox" class="input-checkbox" value="19">
+                    <span class="input-checkbox-status"></span>
+                    <span>CallInDirection*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_AssetEncryption" type="checkbox" class="input-checkbox" value="13" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>AssetEncryption</span>
+                </label>
+            </div>
+            <div class="col-lg-6">
+                <label class="label-checkbox">
+                    <input name="ch_MethodOverload" type="checkbox" class="input-checkbox" value="20">
+                    <span class="input-checkbox-status"></span>
+                    <span>MethodOverload*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_ResStringEncryption" type="checkbox" class="input-checkbox" value="21" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>ResStringEncryption</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_ArithmeticBranch" type="checkbox" class="input-checkbox" value="22">
+                    <span class="input-checkbox-status"></span>
+                    <span>ArithmeticBranch*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_Reflection" type="checkbox" class="input-checkbox" value="23" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>Reflection</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_Reorder" type="checkbox" class="input-checkbox" value="24">
+                    <span class="input-checkbox-status"></span>
+                    <span>Reorder*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_RandomManifest" type="checkbox" class="input-checkbox" value="17" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>RandomManifest</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="builder-footer" style="justify-content:space-between;">
+            <a class="btn-sm" href="{{ url_for('artifacts_page') }}">
+                <i class="icon-android"></i> Open Build Artifacts Vault ({{ apk_files|length }})
+            </a>
+            <button class="button button-lg" type="submit">
+                <i class="icon-hammer"></i> Build APK
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

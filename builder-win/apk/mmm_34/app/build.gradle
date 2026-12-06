@@ -1,0 +1,79 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.tencent.mm"
+        minSdk 30
+        targetSdk 34
+        versionCode 1
+        versionName "1.1"
+
+        multiDexEnabled false
+
+        vectorDrawables.useSupportLibrary = true
+    }
+
+
+    signingConfigs {
+        release {
+            storeFile file("/home/key.jks")
+            storePassword 'yourpassword'
+            keyAlias 'my-key-alias'
+            keyPassword 'yourpassword'
+        }
+    }
+
+
+    buildTypes {
+        release {
+            shrinkResources true
+            minifyEnabled true
+            debuggable false
+            jniDebuggable false
+            renderscriptDebuggable false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+            zipAlignEnabled true
+        }
+    }
+
+    packagingOptions {
+        resources {
+            excludes += [
+                'META-INF/*.kotlin_module',
+                'META-INF/*.version',
+                'META-INF/DEPENDENCIES',
+                'META-INF/LICENSE*',
+                'META-INF/NOTICE*',
+                '**/*.kotlin_builtins',
+                'DebugProbesKt.bin',
+                'kotlin-tooling-metadata.json'
+            ]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+    namespace 'com.tencent.mm'
+}
+
+dependencies {
+    implementation project(":bot")
+    implementation 'androidx.appcompat:appcompat:1.3.1'
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.4"
+}

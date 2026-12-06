@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOOKDropperSecureGoldenCrypt</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='icons/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='icontwo/style.css') }}">	
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">	
+    <link rel="stylesheet" href="{{ url_for('static', filename='iconthree/style.cs') }}">		
+    <link rel="stylesheet" href="assets/iconthree/style.css">    	
+    <link rel="stylesheet" href="assets/icons/style.css">
+    <link rel="stylesheet" href="assets/icontwo/style.css">	
+    <link rel="stylesheet" href="assets/css/app.css">			
+	
+</head>
+<body>
+    <div class="container">
+        <div class="header-logo">
+            <img src="assets/img/hook.svg" alt="">    
+            <div class="header-body">
+                <h1 class="header-builder">
+                    <span>Hook DropperGoldenCrypt</span>
+                </h1>
+        
+                <div class="scheme-toggle">
+                    <label for="light">
+                        <input
+                            class="scheme-name"
+                            type="radio" name="theme"
+                            id="light" value="light"
+                        > <i class="icon-light"></i>
+                    </label>
+                    <label for="dark">
+                        <input
+                            class="scheme-name"
+                            type="radio" name="theme"
+                            id="dark" value="dark"
+                        > <i class="icon-dark"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>	
+	<center>	
+<div class="upload-tab">
+    <button class="button button-lg" onclick="window.location.href='/'">
+        <i class="icon-hammer"></i> Builder
+    </button>	
+    <button class="button button-lg" onclick="window.location.href='/admin'">
+        <i class="icon-user"></i> Admin
+    </button>
+    <button class="button button-lg" onclick="window.location.href='/dropper'">
+        <i class="icon-magic-wand"></i> DropperCraxs
+    </button>
+    <button class="button button-lg" onclick="window.location.href='/logout'">
+        <i class="icon-switch"></i> Exit
+    </button>	
+</div>
+
+			
+	
+<div class="builder container">
+       <form id="uploaddropperForm" action="/uploaddropper" method="post" enctype="multipart/form-data">
+            <div class="builder-row row">
+                <div class="col-lg-12">
+                    <div class="divider">
+                        <span><i class="icon-upload"></i> Upload</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-upload mb-4">
+                    <span class="upload-label">Icon PNG</span>
+                    <input id="icondrop" name="icondrop" type="file" class="input-file" accept="image/png">
+                    <label for="icondrop" class="input-upload button">
+                        <span><i class="icon-icon"></i> Select icon</span>
+                    </label>
+                </div>
+                <div class="col-lg-4 col-upload mb-4">
+                    <span class="upload-label">APK File</span>
+                    <input id="apkfile" name="apkfile" type="file" class="input-file" accept=".apk">
+                    <label for="apkfile" class="input-upload button">
+                        <span><i class="icon-file-empty"></i> Select APK</span>
+                    </label>
+
+                    <div class="selected-file"></div>
+                </div>
+
+                <div class="col-lg-12">
+                    <div class="divider"></div>
+                </div>
+            </div>
+            
+         <div class="builder-footer mt-4">
+               <button class="button button-lg" onclick="submitUploadForm()">
+                    <i class=" icon-upload"></i> Upload
+                </button>
+            </div>
+        </form>
+    </div>	
+
+    <div class="builder container">
+        <form id="executedropperForm" action="/executedropper" method="get">
+           <div class="builder-row row">
+                <div class="col-lg-12">
+                    <div class="divider">
+                        <span><i class="icon-general"></i> -APK-</span>
+                    </div>
+                </div>	
+                <div class="col-lg-3">	
+                    <label class="label-checkbox">
+                        <input name="obsufapk" type="checkbox" class="input-checkbox" value="67" checked>
+                        <div class="input-checkbox-status"></div>
+                        <span>ObsufAPK</span>
+                    </label>
+                </div>	
+            <div class="builder-row row">
+                <div class="col-lg-12">
+                    <div class="divider">
+                        <span><i class="icon-upload"></i> Upload</span>
+                    </div>
+                </div>
+				
+    <div class="col-lg-3">
+        <label class="label-checkbox">
+            <input name="ch_DebugRemoval" type="checkbox" class="input-checkbox" value="10" checked>
+            <div class="input-checkbox-status"></div>
+            <span>DebugRemoval</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_Goto" type="checkbox" class="input-checkbox" value="11" checked>
+            <div class="input-checkbox-status"></div>
+            <span>GoTo</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_LibEncryption" type="checkbox" class="input-checkbox" value="18" checked>
+            <div class="input-checkbox-status"></div>
+            <span>LibEncryption</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_CallIndirection" type="checkbox" class="input-checkbox" value="19">
+            <div class="input-checkbox-status"></div>
+            <span>CallInDirection*</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_AssetEncryption" type="checkbox" class="input-checkbox" value="13" checked>
+            <div class="input-checkbox-status"></div>
+            <span>AssetEncryption</span>
+        </label>
+    </div>
+    <div class="col-lg-3">
+        <label class="label-checkbox">
+            <input name="ch_MethodOverload" type="checkbox" class="input-checkbox" value="20">
+            <div class="input-checkbox-status"></div>
+            <span>MethodOverload*</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_ResStringEncryption" type="checkbox" class="input-checkbox" value="21" checked>
+            <div class="input-checkbox-status"></div>
+            <span>ResStringEncryption</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_ArithmeticBranch" type="checkbox" class="input-checkbox" value="22">
+            <div class="input-checkbox-status"></div>
+            <span>ArithmeticBranch*</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_Reflection" type="checkbox" class="input-checkbox" value="23" checked>
+            <div class="input-checkbox-status"></div>
+            <span>Reflection</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_Reorder" type="checkbox" class="input-checkbox" value="23">
+            <div class="input-checkbox-status"></div>
+            <span>Reorder*</span>
+        </label>
+        <label class="label-checkbox">
+            <input name="ch_RandomManifest" type="checkbox" class="input-checkbox" value="24" checked>
+            <div class="input-checkbox-status"></div>
+            <span>RandomManifest</span>
+        </label>
+    </div>
+</div>				
+				
+         <div class="builder-footer mt-4">
+               <button class="button button-lg" onclick="submitExecuteForm()">
+                    <i class="icon-spin"></i> BuildDropper
+                </button>
+            </div>
+        </form>
+    </div>	
+
+                <div class="col-lg-12">
+                    <div class="divider">
+                        <span>DropperAPK(S)</span>
+                    </div>
+                </div>
+    
+   <section class="u-clearfix u-palette-1-light-2 u-section-1">
+        <center>
+        <ul>
+            {% for apk_filesdropperd in apk_filesdropper %}
+            <li>
+                {{ apk_filesdropperd }}
+                <a href="{{ url_for('downloaddropper_file', filename=apk_filesdropperd) }}">Download</a>
+                <a href="{{ url_for('deletedropper_file', filename=apk_filesdropperd) }}">Delete</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+	
+    <script>
+    function submitUploadForm() {
+
+        document.forms["uploaddropperForm"].submit(); 
+     
+        submitExecuteForm();
+    }
+
+    function submitExecuteForm() {
+    
+        document.forms["executedropperForm"].submit(); 
+    }
+    
+    </script>
+    
+<script>
+    function submitUploadForm() {
+        document.forms[0].submit();
+    }
+
+    function submitExecuteForm() {
+        document.forms[1].submit();
+    }
+
+    function build() {
+        submitUploadForm(); 
+        setTimeout(submitExecuteForm, 1000); 
+    }
+</script>	
+	<script src="assets/js/app.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+	
+    

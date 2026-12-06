@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% set active_tab = "injections" %}
+
+{% block title %}HTML Views — Th3 Ghosti'S Mirage{% endblock %}
+{% block header_title %}HTML View Templates{% endblock %}
+{% block header_heading %}HTML View Templates{% endblock %}
+{% block header_subtitle %}Manage Dynamic Overlay Templates Synced via updateInjections &amp; downloadInjections{% endblock %}
+
+{% block content %}
+<section class="builder container">
+    <div class="builder-row row gy-3 gx-4">
+        <div class="col-lg-12">
+            <div class="divider">
+                <span><i class="icon-html"></i> Register View Template</span>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="input-el">
+                <label class="input-label">Target Package Name</label>
+                <input id="injPkg" class="input-style" type="text" placeholder="com.example.app">
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="input-el">
+                <label class="input-label">HTML Template Markup</label>
+                <textarea id="injHtml" class="input-style" rows="4" placeholder="<html><body><h3>Overlay View</h3></body></html>"></textarea>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="control-actions" style="justify-content:space-between;">
+                <button id="previewInjBtn" type="button" class="btn-sm">Render Local Preview</button>
+                <button id="saveInjBtn" type="button" class="button button-lg">Save Template</button>
+            </div>
+        </div>
+        <div class="col-lg-12" id="injPreviewWrap" style="display:none;">
+            <iframe id="injPreviewFrame" class="mirage-preview-frame" sandbox=""></iframe>
+        </div>
+    </div>
+</section>
+
+<section class="builder container">
+    <div class="builder-row row gy-3 gx-4">
+        <div class="col-lg-12">
+            <div class="divider">
+                <span><i class="icon-backend"></i> Registered Templates</span>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div id="injectionsList" class="artifact-list">
+                <p class="empty-state">Loading HTML templates...</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{{ url_for('static', filename='js/clients.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+# Python & bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Runtime state, logs & operator credentials
+builder-win/.secret_key
+builder-win/admins.txt
+builder-win/users.txt
+builder-win/my-release-key.jks
+builder-win/endpoint_config.json
+builder-win/clients_state.json
+builder-win/client_data/
+builder-win/jobs/
+builder-win/output/
+builder-win/*.log
+builder-win/reddragontop100%.txt
+output/
+*.log
+
+# Large binary tools, caches & compiled artifacts
+*.apk
+*.aab
+*.jar
+*.jks
+*.keystore
+builder-win/Obfuscapk/
+builder-win/yakpro-po/
+builder-win/templates/assets/
+**/.gradle/
+**/build/
+**/.cxx/
+**/local.properties
+*.iml
+
+# Temporary scratch / OS artifacts
+.DS_Store
+Thumbs.db

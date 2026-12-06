@@ -1,0 +1,595 @@
+/* Th3 Ghosti'S Mirage - UI Theme, Kinetic Buttons & GlitchFX System */
+
+:root {
+    --mirage-bg: #07090f;
+    --mirage-bg-radial: radial-gradient(circle at 18% 12%, rgba(0, 240, 255, 0.11), transparent 42%),
+                        radial-gradient(circle at 84% 18%, rgba(255, 42, 109, 0.10), transparent 40%),
+                        radial-gradient(circle at 50% 88%, rgba(57, 255, 20, 0.06), transparent 45%);
+    --mirage-surface: rgba(13, 17, 27, 0.84);
+    --mirage-surface-2: rgba(20, 26, 42, 0.78);
+    --mirage-border: rgba(0, 240, 255, 0.24);
+    --mirage-border-strong: rgba(0, 240, 255, 0.58);
+    --mirage-cyan: #00f0ff;
+    --mirage-magenta: #ff2a6d;
+    --mirage-emerald: #39ff14;
+    --mirage-amber: #ffbe0b;
+    --mirage-text: #e6edf7;
+    --mirage-muted: #8b9bb4;
+    --mirage-glow: 0 0 18px rgba(0, 240, 255, 0.25);
+    --mirage-danger-glow: 0 0 18px rgba(255, 42, 109, 0.32);
+}
+
+:root[scheme=light] {
+    --mirage-bg: #eef2f7;
+    --mirage-bg-radial: radial-gradient(circle at 18% 12%, rgba(0, 145, 195, 0.12), transparent 42%),
+                        radial-gradient(circle at 84% 18%, rgba(214, 34, 92, 0.08), transparent 40%);
+    --mirage-surface: rgba(255, 255, 255, 0.90);
+    --mirage-surface-2: rgba(241, 245, 251, 0.92);
+    --mirage-border: rgba(0, 128, 175, 0.28);
+    --mirage-border-strong: rgba(0, 128, 175, 0.65);
+    --mirage-cyan: #007ea7;
+    --mirage-magenta: #d6225c;
+    --mirage-emerald: #218838;
+    --mirage-text: #151b26;
+    --mirage-muted: #526075;
+    --mirage-glow: 0 4px 16px rgba(0, 126, 167, 0.16);
+}
+
+html, body {
+    background-color: var(--mirage-bg) !important;
+    background-image: var(--mirage-bg-radial) !important;
+    background-attachment: fixed;
+    color: var(--mirage-text) !important;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Subtle tactical cyber-grid backdrop */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at center, black 50%, transparent 100%);
+}
+
+/* Faint scanline overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+    opacity: 0.45;
+}
+
+.page-shell {
+    position: relative;
+    z-index: 2;
+    max-width: 1180px;
+    animation: miragePageEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes miragePageEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.994);
+        filter: blur(2px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Mirage Header & Chromatic Glitch Typography */
+.mirage-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px 18px;
+    margin-top: 16px;
+    border-radius: 12px;
+    background: var(--mirage-surface);
+    border: 1px solid var(--mirage-border);
+    box-shadow: var(--mirage-glow);
+    backdrop-filter: blur(12px);
+    position: relative;
+    overflow: hidden;
+}
+
+.mirage-topbar::after {
+    content: "";
+    position: absolute;
+    left: -30%;
+    bottom: 0;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--mirage-cyan), var(--mirage-magenta), transparent);
+    animation: mirageScanSweep 4.2s linear infinite;
+}
+
+@keyframes mirageScanSweep {
+    0% { left: -60%; }
+    100% { left: 110%; }
+}
+
+.mirage-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.mirage-logo-wrap {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(255, 42, 109, 0.14));
+    border: 1px solid var(--mirage-border-strong);
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.22);
+    position: relative;
+    animation: mirageFloat 4.5s ease-in-out infinite;
+}
+
+.mirage-logo-wrap img {
+    height: 44px;
+    width: auto;
+    filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.55));
+}
+
+@keyframes mirageFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+}
+
+.mirage-title-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.mirage-kicker {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--mirage-cyan);
+    font-weight: 700;
+}
+
+.mirage-glitch {
+    position: relative;
+    display: inline-block;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--mirage-text);
+    text-shadow: 0 0 12px rgba(0, 240, 255, 0.28);
+    margin: 0;
+}
+
+.mirage-glitch::before,
+.mirage-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.78;
+}
+
+.mirage-glitch::before {
+    color: var(--mirage-cyan);
+    transform: translate(-1.5px, 0);
+    clip-path: inset(0 0 60% 0);
+    animation: glitchSliceTop 3.6s infinite steps(2, end);
+}
+
+.mirage-glitch::after {
+    color: var(--mirage-magenta);
+    transform: translate(1.5px, 0);
+    clip-path: inset(58% 0 0 0);
+    animation: glitchSliceBot 2.9s infinite steps(2, end);
+}
+
+@keyframes glitchSliceTop {
+    0%, 88%, 100% { clip-path: inset(0 0 100% 0); transform: translate(0, 0); }
+    90% { clip-path: inset(8% 0 65% 0); transform: translate(-2px, -1px); }
+    93% { clip-path: inset(22% 0 42% 0); transform: translate(2px, 1px); }
+    96% { clip-path: inset(4% 0 78% 0); transform: translate(-1px, 0); }
+}
+
+@keyframes glitchSliceBot {
+    0%, 84%, 100% { clip-path: inset(100% 0 0 0); transform: translate(0, 0); }
+    87% { clip-path: inset(60% 0 12% 0); transform: translate(2px, 1px); }
+    91% { clip-path: inset(48% 0 28% 0); transform: translate(-2px, -1px); }
+    95% { clip-path: inset(72% 0 4% 0); transform: translate(1px, 0); }
+}
+
+.mirage-subtitle {
+    font-size: 0.84rem;
+    color: var(--mirage-muted);
+}
+
+.mirage-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fx-pill-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--mirage-border);
+    background: var(--mirage-surface-2);
+    color: var(--mirage-cyan);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fx-pill-btn:hover {
+    border-color: var(--mirage-cyan);
+    box-shadow: var(--mirage-glow);
+    transform: translateY(-1px);
+}
+
+/* Multi-Page Navigation Ribbon */
+.mirage-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 16px auto 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--mirage-surface);
+    border: 1px solid var(--mirage-border);
+    backdrop-filter: blur(10px);
+}
+
+.mirage-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--mirage-text);
+    background: var(--mirage-surface-2);
+    border: 1px solid rgba(139, 155, 180, 0.22);
+    overflow: hidden;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.mirage-nav-link::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent, rgba(0, 240, 255, 0.28), transparent);
+    transform: skewX(-22deg);
+    transition: left 0.45s ease;
+}
+
+.mirage-nav-link:hover::before {
+    left: 140%;
+}
+
+.mirage-nav-link:hover {
+    border-color: var(--mirage-cyan);
+    color: var(--mirage-cyan);
+    box-shadow: var(--mirage-glow);
+    transform: translateY(-2px);
+}
+
+.mirage-nav-link.is-active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.20), rgba(255, 42, 109, 0.16));
+    border-color: var(--mirage-cyan);
+    color: var(--mirage-cyan);
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.28), inset 0 0 12px rgba(0, 240, 255, 0.12);
+}
+
+.mirage-nav-link.is-danger:hover {
+    border-color: var(--mirage-magenta);
+    color: var(--mirage-magenta);
+    box-shadow: var(--mirage-danger-glow);
+}
+
+/* Status Telemetry Strip */
+.status-bar {
+    max-width: 1180px !important;
+    background: var(--mirage-surface) !important;
+    border: 1px solid var(--mirage-border) !important;
+    border-radius: 10px !important;
+    backdrop-filter: blur(8px);
+}
+
+.status-pill {
+    background: var(--mirage-surface-2) !important;
+    border: 1px solid rgba(139, 155, 180, 0.25) !important;
+    color: var(--mirage-text);
+    font-weight: 500;
+}
+
+.status-pill.is-ok {
+    border-color: var(--mirage-emerald) !important;
+    color: var(--mirage-emerald) !important;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.14);
+}
+
+.status-pill.is-warn {
+    border-color: var(--mirage-amber) !important;
+    color: var(--mirage-amber) !important;
+}
+
+/* Elevated Glass Cards */
+.builder.container {
+    max-width: 1180px !important;
+    background: var(--mirage-surface) !important;
+    border: 1px solid var(--mirage-border) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34), var(--mirage-glow);
+    backdrop-filter: blur(10px);
+    animation: mirageCardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.builder.container:nth-of-type(2) { animation-delay: 0.05s; }
+.builder.container:nth-of-type(3) { animation-delay: 0.10s; }
+.builder.container:nth-of-type(4) { animation-delay: 0.15s; }
+
+@keyframes mirageCardRise {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.divider span {
+    background: linear-gradient(90deg, rgba(0, 240, 255, 0.14), rgba(255, 42, 109, 0.10));
+    border: 1px solid var(--mirage-border);
+    border-radius: 999px;
+    color: var(--mirage-cyan);
+    font-weight: 700;
+}
+
+/* Animated Kinetic Buttons */
+.button, .btn-sm, .tab-btn, button.button {
+    position: relative;
+    overflow: hidden;
+    border-radius: 7px !important;
+    border: 1px solid var(--mirage-border) !important;
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(0, 145, 195, 0.28)) !important;
+    color: var(--mirage-text) !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.button::after, .btn-sm::after, .tab-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.26) 50%, transparent 75%);
+    transform: translateX(-130%);
+    transition: transform 0.52s ease;
+    pointer-events: none;
+}
+
+.button:hover::after, .btn-sm:hover::after, .tab-btn:hover::after {
+    transform: translateX(130%);
+}
+
+.button:hover, .btn-sm:hover, .tab-btn:hover {
+    border-color: var(--mirage-cyan) !important;
+    box-shadow: 0 0 18px rgba(0, 240, 255, 0.35), 0 0 6px rgba(255, 42, 109, 0.22) !important;
+    transform: translateY(-2px);
+}
+
+.button:active, .btn-sm:active, .tab-btn:active {
+    transform: scale(0.96) !important;
+}
+
+.btn-sm.btn-danger, button.btn-danger {
+    background: linear-gradient(135deg, rgba(255, 42, 109, 0.24), rgba(180, 22, 70, 0.38)) !important;
+    border-color: rgba(255, 42, 109, 0.55) !important;
+}
+
+.btn-sm.btn-danger:hover, button.btn-danger:hover {
+    border-color: var(--mirage-magenta) !important;
+    box-shadow: var(--mirage-danger-glow) !important;
+}
+
+.tab-btn.is-active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), rgba(255, 42, 109, 0.22)) !important;
+    border-color: var(--mirage-cyan) !important;
+    color: var(--mirage-cyan) !important;
+    box-shadow: var(--mirage-glow) !important;
+}
+
+/* Inputs & Keystroke Glitch Pulse */
+.input-style {
+    background: var(--mirage-surface-2) !important;
+    border: 1px solid rgba(139, 155, 180, 0.28) !important;
+    color: var(--mirage-text) !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease;
+}
+
+.input-style:focus {
+    outline: none !important;
+    border-color: var(--mirage-cyan) !important;
+    box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.16), 0 0 14px rgba(0, 240, 255, 0.22) !important;
+}
+
+.input-style.mirage-key-glitch {
+    animation: keystrokeGlitchFlash 0.18s steps(2, end);
+}
+
+@keyframes keystrokeGlitchFlash {
+    0% {
+        box-shadow: -2px 0 10px rgba(0, 240, 255, 0.65), 2px 0 10px rgba(255, 42, 109, 0.65);
+        transform: translateX(1px);
+    }
+    50% {
+        box-shadow: 2px 0 8px rgba(0, 240, 255, 0.55), -2px 0 8px rgba(255, 42, 109, 0.55);
+        transform: translateX(-1px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.artifact-item {
+    background: var(--mirage-surface-2) !important;
+    border: 1px solid rgba(139, 155, 180, 0.22) !important;
+    transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.artifact-item:hover {
+    border-color: var(--mirage-cyan) !important;
+    box-shadow: var(--mirage-glow);
+    transform: translateX(3px);
+}
+
+.artifact-item.is-selected {
+    border-color: var(--mirage-emerald) !important;
+    box-shadow: 0 0 18px rgba(57, 255, 20, 0.22) !important;
+}
+
+.console-box {
+    background: rgba(5, 8, 14, 0.92) !important;
+    color: #9be8ff !important;
+    border: 1px solid var(--mirage-border) !important;
+}
+
+/* Mouse Glitch Halo & Canvas Layer */
+#mirageFxCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+#mirageCursorReticle {
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
+    margin-top: -12px;
+    border: 1.5px solid var(--mirage-cyan);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 0 12px rgba(0, 240, 255, 0.45), inset 0 0 8px rgba(255, 42, 109, 0.25);
+    transition: width 0.14s ease, height 0.14s ease, margin 0.14s ease, border-color 0.14s ease, opacity 0.2s ease;
+    opacity: 0;
+}
+
+#mirageCursorReticle.is-active {
+    opacity: 0.9;
+}
+
+#mirageCursorReticle.is-hover {
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+    border-color: var(--mirage-magenta);
+}
+
+#mirageCursorReticle.is-glitch {
+    animation: reticleGlitch 0.16s steps(2, end);
+}
+
+@keyframes reticleGlitch {
+    0% { transform: translate(-2px, 1px) scale(1.15); border-color: var(--mirage-magenta); }
+    50% { transform: translate(2px, -1px) scale(0.92); border-color: var(--mirage-cyan); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Floating Keystroke Glitch HUD Chip */
+#mirageKeyHud {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 9999;
+    padding: 7px 13px;
+    border-radius: 8px;
+    background: rgba(10, 14, 24, 0.90);
+    border: 1px solid var(--mirage-border-strong);
+    color: var(--mirage-cyan);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    box-shadow: var(--mirage-glow);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#mirageKeyHud.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Button Ripple Burst */
+.mirage-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.55), rgba(255, 42, 109, 0.2), transparent);
+    transform: scale(0);
+    animation: mirageRippleAnim 0.48s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes mirageRippleAnim {
+    to {
+        transform: scale(3.2);
+        opacity: 0;
+    }
+}
+
+/* Sandbox preview frame for templates */
+.mirage-preview-frame {
+    width: 100%;
+    min-height: 240px;
+    border-radius: 8px;
+    border: 1px solid var(--mirage-border);
+    background: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    #mirageFxCanvas, #mirageCursorReticle, #mirageKeyHud {
+        display: none !important;
+    }
+}

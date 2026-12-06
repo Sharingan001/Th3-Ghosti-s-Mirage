@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" scheme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Th3 Ghosti'S Mirage{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='icons/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='icontwo/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='iconthree/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mirage.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <div class="page-shell">
+        <header class="mirage-topbar">
+            <div class="mirage-brand">
+                <div class="mirage-logo-wrap">
+                    <img src="{{ url_for('static', filename='img/hook.svg') }}" alt="Th3 Ghosti'S Mirage">
+                </div>
+                <div class="mirage-title-block">
+                    <span class="mirage-kicker">TH3 GHOSTI'S MIRAGE // CONSOLE</span>
+                    <h1 class="mirage-glitch" data-text="{% block header_title %}Th3 Ghosti'S Mirage{% endblock %}">
+                        {% block header_heading %}Th3 Ghosti'S Mirage{% endblock %}
+                    </h1>
+                    <span class="mirage-subtitle">{% block header_subtitle %}Distributed Build Pipeline, Telemetry &amp; Node Control{% endblock %}</span>
+                </div>
+            </div>
+
+            <div class="mirage-header-controls">
+                <button id="mirageFxToggle" type="button" class="fx-pill-btn" title="Toggle kinetic glitch animations">FX: MIRAGE ON</button>
+                <div class="scheme-toggle">
+                    <label for="light" title="Light theme">
+                        <input class="scheme-name" type="radio" name="theme" id="light" value="light">
+                        <i class="icon-light"></i>
+                    </label>
+                    <label for="dark" title="Dark theme">
+                        <input class="scheme-name" type="radio" name="theme" id="dark" value="dark">
+                        <i class="icon-dark"></i>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <nav class="mirage-nav" aria-label="Primary navigation">
+            <a class="mirage-nav-link {% if active_tab == 'builder' %}is-active{% endif %}" href="{{ url_for('upload_form') }}">
+                <i class="icon-hammer"></i> Builder
+            </a>
+            <a class="mirage-nav-link {% if active_tab == 'artifacts' %}is-active{% endif %}" href="{{ url_for('artifacts_page') }}">
+                <i class="icon-android"></i> Artifacts
+            </a>
+            <a class="mirage-nav-link {% if active_tab == 'clients' %}is-active{% endif %}" href="{{ url_for('clients_page') }}">
+                <i class="icon-terminal"></i> Clients
+            </a>
+            <a class="mirage-nav-link {% if active_tab == 'endpoint' %}is-active{% endif %}" href="{{ url_for('endpoint_page') }}">
+                <i class="icon-earth"></i> Endpoint
+            </a>
+            <a class="mirage-nav-link {% if active_tab == 'injections' %}is-active{% endif %}" href="{{ url_for('injections_page') }}">
+                <i class="icon-html"></i> Views
+            </a>
+            <a class="mirage-nav-link {% if active_tab == 'logs' %}is-active{% endif %}" href="{{ url_for('logs_page') }}">
+                <i class="icon-backend"></i> Logs
+            </a>
+            <a class="mirage-nav-link {% if active_tab == 'dropper' %}is-active{% endif %}" href="{{ url_for('dropper_page') }}">
+                <i class="icon-magic-wand"></i> Wrapper
+            </a>
+            {% if session.get('is_admin') %}
+            <a class="mirage-nav-link {% if active_tab == 'admin' %}is-active{% endif %}" href="{{ url_for('admin_panel') }}">
+                <i class="icon-user"></i> Admin
+            </a>
+            {% endif %}
+            <a class="mirage-nav-link is-danger" href="{{ url_for('logout') }}">
+                <i class="icon-switch"></i> Exit
+            </a>
+        </nav>
+
+        <div class="status-bar">
+            <div class="status-pills">
+                <span id="runnerStatusPill" class="status-pill">Runner: Checking...</span>
+                <span id="endpointStatusPill" class="status-pill">Endpoint: Checking...</span>
+                <span id="lastJobPill" class="status-pill">Last Job: Checking...</span>
+            </div>
+            <span class="status-pill">Operator: {{ session.get('user', 'operator') }}</span>
+        </div>
+
+        <div id="feedbackBanner" class="feedback-banner" role="status" aria-live="polite">
+            <span id="feedbackText"></span>
+            <button id="feedbackClose" type="button" class="btn-sm">Dismiss</button>
+        </div>
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/mirage.js') }}"></script>
+    {% block scripts_extra %}{% endblock %}
+</body>
+</html>

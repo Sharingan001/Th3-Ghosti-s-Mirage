@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% set active_tab = "dropper" %}
+
+{% block title %}Wrapper Studio — Th3 Ghosti'S Mirage{% endblock %}
+{% block header_title %}Mirage Wrapper Studio{% endblock %}
+{% block header_heading %}Mirage Wrapper Studio{% endblock %}
+{% block header_subtitle %}Staged Container Packaging &amp; Release Signing{% endblock %}
+
+{% block content %}
+<div class="builder container">
+    <form id="uploaddropperForm" action="/uploaddropper" method="post" enctype="multipart/form-data">
+        <div class="builder-row row gy-3 gx-4 justify-content-center">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-upload"></i> Upload</span>
+                </div>
+            </div>
+            <div class="col-lg-5 col-upload">
+                <span class="upload-label">Icon PNG</span>
+                <input id="icondrop" name="icondrop" type="file" class="input-file" accept="image/png">
+                <label for="icondrop" class="input-upload button">
+                    <span><i class="icon-icon"></i> Select icon</span>
+                </label>
+                <div class="selected-file"></div>
+            </div>
+            <div class="col-lg-5 col-upload">
+                <span class="upload-label">APK File</span>
+                <input id="apkfile" name="apkfile" type="file" class="input-file" accept=".apk,application/vnd.android.package-archive">
+                <label for="apkfile" class="input-upload button">
+                    <span><i class="icon-android"></i> Select APK</span>
+                </label>
+                <div class="selected-file"></div>
+            </div>
+        </div>
+        <div class="builder-footer">
+            <button class="button button-lg" type="submit">
+                <i class="icon-upload"></i> Upload
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="builder container">
+    <form id="executedropperForm" action="/executedropper" method="get">
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-general"></i> APK Options</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-terminal"></i> Wrapper App Label</label>
+                    <input class="input-style" name="nameappdrop" type="text" placeholder="Auto from APK">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label"><i class="icon-tag"></i> Publisher Label</label>
+                    <input class="input-style" name="inccorp" type="text" placeholder="Auto from APK">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <label class="label-checkbox">
+                    <input name="obsufapk" type="checkbox" class="input-checkbox" value="67" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>ObsufAPK</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="apkprotect" type="checkbox" class="input-checkbox" value="123">
+                    <span class="input-checkbox-status"></span>
+                    <span>APK (Refactors obfuscated resource names)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-equalizer2"></i> ObsufAPK-Control</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <label class="label-checkbox">
+                    <input name="ch_DebugRemoval" type="checkbox" class="input-checkbox" value="10" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>DebugRemoval</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_Goto" type="checkbox" class="input-checkbox" value="11" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>GoTo</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_LibEncryption" type="checkbox" class="input-checkbox" value="18" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>LibEncryption</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_CallIndirection" type="checkbox" class="input-checkbox" value="19">
+                    <span class="input-checkbox-status"></span>
+                    <span>CallInDirection*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_AssetEncryption" type="checkbox" class="input-checkbox" value="13" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>AssetEncryption</span>
+                </label>
+            </div>
+            <div class="col-lg-6">
+                <label class="label-checkbox">
+                    <input name="ch_MethodOverload" type="checkbox" class="input-checkbox" value="20">
+                    <span class="input-checkbox-status"></span>
+                    <span>MethodOverload*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_ResStringEncryption" type="checkbox" class="input-checkbox" value="21" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>ResStringEncryption</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_ArithmeticBranch" type="checkbox" class="input-checkbox" value="22">
+                    <span class="input-checkbox-status"></span>
+                    <span>ArithmeticBranch*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_Reflection" type="checkbox" class="input-checkbox" value="23" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>Reflection</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_Reorder" type="checkbox" class="input-checkbox" value="24">
+                    <span class="input-checkbox-status"></span>
+                    <span>Reorder*</span>
+                </label>
+                <label class="label-checkbox">
+                    <input name="ch_RandomManifest" type="checkbox" class="input-checkbox" value="17" checked>
+                    <span class="input-checkbox-status"></span>
+                    <span>RandomManifest</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="builder-footer">
+            <button class="button button-lg" type="submit">
+                <i class="icon-spin"></i> BuildDropper
+            </button>
+        </div>
+    </form>
+</div>
+
+<section class="builder container">
+    <div class="builder-row row">
+        <div class="col-lg-12">
+            <div class="divider">
+                <span><i class="icon-android"></i> DropperAPK(S)</span>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            {% if apk_filesdropper %}
+            <ul class="artifact-list">
+                {% for apk_filesdropperd in apk_filesdropper %}
+                <li class="artifact-item">
+                    <span class="artifact-name">{{ apk_filesdropperd }}</span>
+                    <div class="artifact-actions">
+                        <a class="btn-sm" href="{{ url_for('downloaddropper_file', filename=apk_filesdropperd) }}">Download</a>
+                        <a class="btn-sm btn-danger" href="{{ url_for('deletedropper_file', filename=apk_filesdropperd) }}">Delete</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty-state">No Dropper APKs built yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

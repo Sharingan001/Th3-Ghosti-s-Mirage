@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% set active_tab = "admin" %}
+
+{% block title %}Operator Access — Th3 Ghosti'S Mirage{% endblock %}
+{% block header_title %}Operator Access{% endblock %}
+{% block header_heading %}Operator Access{% endblock %}
+{% block header_subtitle %}Console Credentials &amp; Role Allocation{% endblock %}
+
+{% block content %}
+<div class="builder container">
+    <form action="/admin/add_user" method="POST">
+        <div class="builder-row row gy-3 gx-4">
+            <div class="col-lg-12">
+                <div class="divider">
+                    <span><i class="icon-general"></i> Add Account</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label" for="add_username"><i class="icon-earth"></i> Token</label>
+                    <input id="add_username" class="input-style" name="username" type="text" placeholder="Token" required autocomplete="off">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="input-el">
+                    <label class="input-label" for="add_password"><i class="icon-key"></i> CodeWord</label>
+                    <input id="add_password" class="input-style" name="password" type="password" placeholder="CodeWord" required autocomplete="new-password">
+                </div>
+            </div>
+        </div>
+        <div class="builder-footer">
+            <button class="button button-lg" type="submit">
+                <i class="icon-spin"></i> Create Account
+            </button>
+        </div>
+    </form>
+</div>
+
+<section class="builder container">
+    <div class="builder-row row">
+        <div class="col-lg-12">
+            <div class="divider">
+                <span><i class="icon-backend"></i> Accounts</span>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            {% if users %}
+            <ul class="artifact-list">
+                {% for user in users %}
+                <li class="artifact-item">
+                    <span class="artifact-name">{{ user }}</span>
+                    <div class="artifact-actions">
+                        <a class="btn-sm btn-danger" href="/admin/delete_user/{{ user }}">Delete</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty-state">No standard user accounts configured.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

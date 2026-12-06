@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set active_tab = "logs" %}
+
+{% block title %}Live Logs — Th3 Ghosti'S Mirage{% endblock %}
+{% block header_title %}Endpoint Telemetry Stream{% endblock %}
+{% block header_heading %}Endpoint Telemetry Stream{% endblock %}
+{% block header_subtitle %}Bounded 2 MiB Rotating Log Tail from Endpoint Controller (:8443){% endblock %}
+
+{% block content %}
+<section class="builder container">
+    <div class="builder-row row gy-3 gx-4">
+        <div class="col-lg-12">
+            <div class="divider">
+                <span><i class="icon-backend"></i> Live Endpoint Server Logs</span>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <input id="logFilterInput" class="input-style" type="text" placeholder="Filter log lines (e.g., CMD_PUSH, register, HW-)...">
+        </div>
+        <div class="col-lg-4">
+            <div class="control-actions" style="justify-content:flex-end;height:100%;">
+                <button id="refreshClientsBtn" type="button" class="btn-sm">Refresh</button>
+                <button id="clearLogsBtn" type="button" class="btn-sm btn-danger">Clear Logs</button>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <pre id="serverLogsBox" class="console-box" style="min-height:420px;max-height:620px;">Loading endpoint logs...</pre>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{{ url_for('static', filename='js/clients.js') }}"></script>
+{% endblock %}

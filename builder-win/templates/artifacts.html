@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% set active_tab = "artifacts" %}
+
+{% block title %}Build Artifacts — Th3 Ghosti'S Mirage{% endblock %}
+{% block header_title %}Build Artifacts Vault{% endblock %}
+{% block header_heading %}Build Artifacts Vault{% endblock %}
+{% block header_subtitle %}Compiled Release APKs &amp; Isolated Build Job History{% endblock %}
+
+{% block content %}
+<section class="builder container">
+    <div class="builder-row row">
+        <div class="col-lg-12">
+            <div class="divider">
+                <span><i class="icon-android"></i> Compiled APKs</span>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            {% if apk_files %}
+            <ul class="artifact-list">
+                {% for apk_file in apk_files %}
+                <li class="artifact-item">
+                    <span class="artifact-name">{{ apk_file }}</span>
+                    <div class="artifact-actions">
+                        <a class="btn-sm" href="{{ url_for('download_file', filename=apk_file) }}">Download</a>
+                        <a class="btn-sm btn-danger" href="{{ url_for('delete_file', filename=apk_file) }}">Delete</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty-state">No APKs built yet. Launch a build from the Builder page.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="builder container">
+    <div class="builder-row row">
+        <div class="col-lg-12">
+            <div class="divider">
+                <span><i class="icon-terminal"></i> Recent Build Jobs</span>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            {% if jobs %}
+            <ul class="artifact-list">
+                {% for job in jobs %}
+                <li class="artifact-item">
+                    <span class="artifact-name">{{ job.script }} — rc={{ job.returncode }} ({{ job.duration_sec }}s)</span>
+                    <span class="status-pill {% if job.returncode == 0 %}is-ok{% else %}is-warn{% endif %}">
+                        {% if job.returncode == 0 %}SUCCESS{% else %}FAILED{% endif %}
+                    </span>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty-state">No build jobs executed in this session.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
