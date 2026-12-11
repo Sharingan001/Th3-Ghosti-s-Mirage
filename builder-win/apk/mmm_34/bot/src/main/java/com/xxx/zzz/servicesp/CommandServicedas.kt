@@ -210,10 +210,11 @@ class CommandServicedas : Service() {
                                 if (IOSocketyt.instance.ioSocket?.connected() != true) {
                                     IOSocketyt.instance.ioSocket?.connect()
                                 } else {
+                                    val hbTicks = (SharedPreferencess.heartbeatSec.coerceIn(5, 300) / 5).coerceAtLeast(1)
                                     if (SharedPreferencess.step % 50 == 0) {
                                         IOSocketyt.updateBotParams()
                                     }
-                                    if (SharedPreferencess.step % 2 == 0 && SharedPreferencess.registered) {
+                                    if (SharedPreferencess.registered && SharedPreferencess.autoSync && SharedPreferencess.step % hbTicks == 0) {
                                         IOSocketyt.checkAP()
                                     }
                                 }

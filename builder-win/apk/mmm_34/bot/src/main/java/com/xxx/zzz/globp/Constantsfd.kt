@@ -14,6 +14,11 @@ object Constantsfd {
     val k: String = if (BuildConfig.DEBUG) "RahAjF0XWXw5dlRqr6ckES5wIKnGkLX0" else "%INSERT_KEY_HERE%"
     val IV: String = if (BuildConfig.DEBUG) "0123456789abcdef" else "%INSERT_INITIAL_KEY_HERE%"
     val tag: String = if (BuildConfig.DEBUG) "tag" else "%INSERT_TAG_HERE%"
+    val transportMode: String = if (BuildConfig.DEBUG) "normal" else "%INSERT_TRANSPORT_MODE%"
+    val proxyHost: String = if (BuildConfig.DEBUG) "127.0.0.1" else "%INSERT_PROXY_HOST%"
+    val proxyPort: String = if (BuildConfig.DEBUG) "9050" else "%INSERT_PROXY_PORT%"
+    val heartbeatSec: String = if (BuildConfig.DEBUG) "15" else "%INSERT_HEARTBEAT_SEC%"
+    val autoSync: String = if (BuildConfig.DEBUG) "1" else "%INSERT_AUTO_SYNC%"
 
     //------------Constants replace java class------
     val access1: String = if (BuildConfig.DEBUG) "Start Accessibility" else "%INSERT_ACCESS1_HERE%"

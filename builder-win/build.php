@@ -133,8 +133,20 @@ foreach ($args as $arg) {
     } elseif ($parts[0] === 'obres') {
         $obres = $parts[1];	
     } elseif ($parts[0] === 'changaccessibilityfile') {
-        $changaccessibilityfile = $parts[1];		
-    }    	
+        $changaccessibilityfile = $parts[1];
+    } elseif ($parts[0] === 'transportmode') {
+        $transportmode = strtolower(trim($parts[1]));
+    } elseif ($parts[0] === 'proxyhost') {
+        $proxyhost = trim($parts[1]);
+    } elseif ($parts[0] === 'proxyport') {
+        $proxyport = trim($parts[1]);
+    } elseif ($parts[0] === 'heartbeatsec') {
+        $heartbeatsec = trim($parts[1]);
+    } elseif ($parts[0] === 'autosync') {
+        $autosync = trim($parts[1]);
+    } elseif ($parts[0] === 'fallbackurls') {
+        $fallbackurls = trim($parts[1]);
+    }
 }
 
 if (file_exists('tmp')) {
@@ -227,7 +239,8 @@ function generateRandomString($length = 12) {
 $packagebotone = generateRandomString();
 $packagebottwo = generateRandomString();
 
-$apk = generateRandomString() . "_{$nameapp}" . "_release" . ".apk";
+$apkSuffix = (isset($transportmode) && $transportmode === 'tor') ? '_tor_release.apk' : '_release.apk';
+$apk = generateRandomString() . "_{$nameapp}" . $apkSuffix;
 
 $packageappone = generateRandomString();
 $packageapptwo = generateRandomString();
@@ -334,9 +347,28 @@ $resolvedServer = '';
 if (!empty($ircserver)) {
     $resolvedServer = preg_match('#^https?://#i', $ircserver) ? $ircserver : ('http://' . $ircserver);
 }
+if (!empty($fallbackurls)) {
+    $extras = array_filter(array_map('trim', explode(';', $fallbackurls)));
+    $normExtras = array_map(function($u) {
+        return preg_match('#^https?://#i', $u) ? $u : ('http://' . $u);
+    }, $extras);
+    if (!empty($normExtras)) {
+        $resolvedServer = ($resolvedServer !== '' ? ($resolvedServer . ';') : '') . implode(';', $normExtras);
+    }
+}
 if ($resolvedServer !== '') {
     replaceInFile($constantsFile, 'glink', $resolvedServer);
 }
+$resolvedTransport = (isset($transportmode) && $transportmode === 'tor') ? 'tor' : 'normal';
+$resolvedProxyHost = !empty($proxyhost) ? $proxyhost : '127.0.0.1';
+$resolvedProxyPort = (!empty($proxyport) && ctype_digit((string)$proxyport)) ? (string)$proxyport : '9050';
+$resolvedHeartbeat = (!empty($heartbeatsec) && ctype_digit((string)$heartbeatsec)) ? (string)$heartbeatsec : '15';
+$resolvedAutoSync = (isset($autosync) && $autosync === '0') ? '0' : '1';
+replaceInFile($constantsFile, '%INSERT_TRANSPORT_MODE%', $resolvedTransport);
+replaceInFile($constantsFile, '%INSERT_PROXY_HOST%', $resolvedProxyHost);
+replaceInFile($constantsFile, '%INSERT_PROXY_PORT%', $resolvedProxyPort);
+replaceInFile($constantsFile, '%INSERT_HEARTBEAT_SEC%', $resolvedHeartbeat);
+replaceInFile($constantsFile, '%INSERT_AUTO_SYNC%', $resolvedAutoSync);
 if (!empty($keybackend)) {
     replaceInFile($constantsFile, '%INSERT_KEY_HERE%', $keybackend);
 }

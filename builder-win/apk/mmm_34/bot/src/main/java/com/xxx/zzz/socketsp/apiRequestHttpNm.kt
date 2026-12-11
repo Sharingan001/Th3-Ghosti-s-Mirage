@@ -1,64 +1,83 @@
 package com.xxx.zzz.socketsp
 
 import com.xxx.zzz.aall.gsonllll.googlepp.Gsonq
+import com.xxx.zzz.aall.okhttp3ll.MediaTypeza
+import com.xxx.zzz.aall.okhttp3ll.OkHttpClientza
+import com.xxx.zzz.aall.okhttp3ll.RequestBodyza
+import com.xxx.zzz.aall.okhttp3ll.Requestza
 import com.xxx.zzz.globp.CommonParamsvc
 import com.xxx.zzz.globp.Constantsfd
 import com.xxx.zzz.globp.SharedPreferencess
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.io.ByteArrayOutputStream
 import java.io.IOException
-import java.io.InputStream
 import java.net.ConnectException
-import java.net.HttpURLConnection
 import java.net.MalformedURLException
-import java.net.URL
+import java.net.Proxy
 import java.util.*
+import java.util.concurrent.TimeUnit
 
 object apiRequestHttpNm {
+
+    private val PLAIN_MEDIA_TYPE = MediaTypeza.parse("text/plain; charset=utf-8")
+    private const val UA =
+        "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.116 Safari/537.36"
+
+    private val directClient: OkHttpClientza by lazy {
+        OkHttpClientza.Builder()
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .writeTimeout(15, TimeUnit.SECONDS)
+            .build()
+    }
+
+    @Volatile
+    private var cachedProxyKey: String = ""
+
+    @Volatile
+    private var cachedProxyClient: OkHttpClientza? = null
+
+    private fun getHttpClient(proxy: Proxy?): OkHttpClientza {
+        if (proxy == null) return directClient
+        val key = proxy.toString()
+        val existing = cachedProxyClient
+        if (existing != null && cachedProxyKey == key) return existing
+        val created = OkHttpClientza.Builder()
+            .proxy(proxy)
+            .connectTimeout(45, TimeUnit.SECONDS)
+            .readTimeout(45, TimeUnit.SECONDS)
+            .writeTimeout(45, TimeUnit.SECONDS)
+            .build()
+        cachedProxyKey = key
+        cachedProxyClient = created
+        return created
+    }
 
     private suspend fun doInBackground(url: String?, parametr: String?): String {
         var resultString = ""
         withContext(Dispatchers.IO) {
             try {
-                val myURL = url
-                var data: ByteArray?
-                val `is`: InputStream?
+                val myURL = url ?: return@withContext
                 try {
-                    data = parametr?.toByteArray(Charsets.UTF_8) ?: byteArrayOf()
+                    val data = parametr?.toByteArray(Charsets.UTF_8) ?: byteArrayOf()
+                    val proxy = IOSocketyt.resolveTransportProxy(myURL)
+                    val client = getHttpClient(proxy)
+                    val body = RequestBodyza.create(PLAIN_MEDIA_TYPE, data)
+                    val req = Requestza.Builder()
+                        .url(myURL)
+                        .header("User-Agent", UA)
+                        .post(body)
+                        .build()
 
-                    val url = URL(myURL)
-                    val conn = url.openConnection() as HttpURLConnection
-                    conn.connectTimeout = 15_000
-                    conn.readTimeout = 15_000
-                    conn.setRequestProperty("User-Agent", " Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2785.116 Safari/537.36")
-                    conn.requestMethod = "POST"
-                    conn.doOutput = true
-                    conn.doInput = true
-                    conn.setRequestProperty("Content-Length", (data.size).toString())
-
-                    val os = conn.outputStream
-                    os.write(data, 0, data.size)
-                    os.flush()
-                    os.close()
-
-                    conn.connect()
-                    val responseCode = conn.responseCode
-                    val baos = ByteArrayOutputStream()
-                    if (responseCode == 200) {
-                        `is` = conn.inputStream
-                        val buffer = ByteArray(8192)
-                        var bytesRead: Int
-                        while (`is`.read(buffer).also { bytesRead = it } != -1) {
-                            baos.write(buffer, 0, bytesRead)
+                    client.newCall(req).execute().use { resp ->
+                        if (resp.code() == 200) {
+                            resultString = resp.body()?.string() ?: ""
                         }
-                        data = baos.toByteArray()
-                        resultString = String(data, Charsets.UTF_8)
-                    } else {
-                        resultString = ""
                     }
                 } catch (e: MalformedURLException) {
+                    IOSocketyt.sendLogs("", Gsonq().toJson(e.localizedMessage), "error")
+                } catch (e: IllegalArgumentException) {
                     IOSocketyt.sendLogs("", Gsonq().toJson(e.localizedMessage), "error")
                 } catch (e: ConnectException) {
                     e.printStackTrace()

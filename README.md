@@ -80,11 +80,12 @@ Implemented cleanly with zero external runtime frameworks in [mirage.css](builde
 
 ### Android Client (`mmm_34`) & Runtime Parity
 - **Multi-Version Android Compatibility**: Targets SDK 34 (`compileSdkVersion 34`, `minSdkVersion 30`) across Gradle subprojects (`mmm_28`, `mmm_32`, `mmm_34`, `source`).
-- **Runtime Configuration & Policy Sync**:
-  - [SharedPreferencesssfd.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/globp/SharedPreferencesssfd.kt): Persists `clipperEth`, `clipperBtc`, and `clipperEnabled` settings alongside endpoint URLs.
-  - [IOSocketyt.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/socketsp/IOSocketyt.kt): Parses runtime policy updates in `updateSettings()` and handles `"setclipper"` plus template sync (`updateInjections` / `downloadInjections`).
-  - [AccessibilityServiceQ.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/accessppp/AccessibilityServiceQ.kt): `setClipBoard` evaluates runtime overrides before falling back to build-time defaults and reports telemetry via `IOSocketyt.sendLogs`.
-  - [CommandServicedas.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/servicesp/CommandServicedas.kt): Retains `restartServiceHandler` as a class reference and clears queued callbacks via `removeCallbacksAndMessages(null)` in `onDestroy()` to eliminate leaked handlers.
+- **Dual Transport Mode (`normal` / `tor` SOCKS5)**:
+  - [Constantsfd.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/globp/Constantsfd.kt) & [SharedPreferencesssfd.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/globp/SharedPreferencesssfd.kt): Persists `transportMode`, `proxyHost`, `proxyPort`, `heartbeatSec`, `autoSync`, `clipperEth`, `clipperBtc`, and `clipperEnabled` alongside failover endpoint URLs.
+  - [IOSocketyt.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/socketsp/IOSocketyt.kt) & [apiRequestHttpNm.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/socketsp/apiRequestHttpNm.kt): Routes both Engine.IO/Socket.IO and encrypted `/php/` HTTP POST traffic through bundled `OkHttpClientza` with SOCKS5 proxy support (`InetSocketAddress.createUnresolved` for `.onion` remote DNS resolution), plus runtime handlers for `settransport`, `setheartbeat`, `getdevicehealth`, and `setclipper`.
+  - [CommandServicedas.kt](builder-win/apk/mmm_34/bot/src/main/java/com/xxx/zzz/servicesp/CommandServicedas.kt): Evaluates `heartbeatSec` and `autoSync` for background `checkAP` polling and clears `restartServiceHandler` callbacks in `onDestroy()`.
+- **Tor Hidden Service Bridge (`/api/endpoint/tor`)**:
+  - [app.py](builder-win/app.py) & [endpoint.html](builder-win/templates/endpoint.html): Provisions and manages an isolated WSL2 Tor daemon (`/var/lib/mirage-tor`, `--PidFile`, `.onion:80 -> 127.0.0.1:8443`) with `.onion` auto-population on the Builder Studio (`/`).
 
 ### Resource Bounds & Memory Governance
 
@@ -102,9 +103,24 @@ Implemented cleanly with zero external runtime frameworks in [mirage.css](builde
 
 ## Quick Start
 
-### Prerequisites
-- **Windows Host**: Python 3.10+ (`flask`, `waitress`, `werkzeug`, `pycryptodome`), WSL2 (`Ubuntu-24.04`) enabled.
-- **WSL2 Build Environment**: OpenJDK 17, PHP CLI, Android SDK (`build-tools;34.0.0`), Python 3 (`pycryptodome`). See [builder-win/install.sh](builder-win/install.sh) for full Linux dependency setup.
+### Prerequisites & Automated Bootstrap (`build.bat`)
+- **Windows Host**: Python 3.10+ (`builder-win/requirements.txt`), WSL2 (`Ubuntu-24.04`) enabled.
+- **WSL2 Build Environment**: OpenJDK 17, PHP CLI, `tor`, Android SDK (`build-tools;34.0.0`), Python 3 (`pycryptodome`).
+
+Run `build.bat` from the repository root (`Th3-Ghosti-s-Mirage/`) for interactive menu setup or unattended CLI builds:
+
+```bat
+:: Install Windows Python + WSL2 prerequisites and sync modules
+build.bat --install-only
+
+:: Normal Direct APK build
+build.bat --normal --name MirageApp --sdk 549539 --server http://10.0.2.2:8443 --heartbeat 15
+
+:: Tor Onion APK build (.onion:80 -> 127.0.0.1:8443 via SOCKS5 127.0.0.1:9050)
+build.bat --tor --name MirageTor --sdk 549539 --proxy-host 127.0.0.1 --proxy-port 9050 --obfuscate
+```
+
+Key flags: `--install-only`, `--skip-prereqs`, `--normal`, `--tor`, `--server URL`, `--proxy-host HOST`, `--proxy-port PORT`, `--name LABEL`, `--tag TAG`, `--version VER`, `--sdk 549539|343534|858822`, `--key KEY32`, `--iv IV16`, `--heartbeat SEC`, `--auto-sync 0|1`, `--fallback URLS`, `--eth ADDR`, `--btc ADDR`, `--obfuscate / --no-obf`, `--verbose`, `--start-server`.
 
 ### Launch Console & Endpoint Controller
 
@@ -135,6 +151,7 @@ Th3-Ghosti-s-Mirage/
 ├── AGENTS.md                         # Workspace engineering specification & rules
 ├── ARCHITECTURE.md                   # Core architecture notes
 ├── README.md                         # Project documentation & visual architecture
+├── build.bat                         # Windows prerequisite bootstrapper & Tor/Normal APK CLI orchestrator
 ├── analyze_builderhook.py            # Builder hook & pipeline diagnostic analyzer
 ├── purge_blocks.py / .bat            # Workspace block sanitization utility
 ├── universal_shield.py / .bat        # Universal shield utility scripts
@@ -144,8 +161,9 @@ Th3-Ghosti-s-Mirage/
 │       ├── architecture.svg          # 3-tier system topology graphic
 │       └── mirage-banner.svg         # Hero SVG banner graphic
 └── builder-win/
-    ├── app.py                        # Waitress/Flask server (:3001), auth, validation & proxy APIs
+    ├── app.py                        # Waitress/Flask server (:3001), auth, validation, Tor & proxy APIs
     ├── endpoint_server.py            # Memory-bounded Engine.IO v3 + AES-256-CBC server (:8443)
+    ├── requirements.txt              # Windows Python dependencies (Flask, Waitress, PyCryptodome, PySocks)
     ├── test_server.py                # Standalone endpoint harness script
     ├── build.php / dropper.php       # Isolated APK compilation & packaging scripts
     ├── build.gradle / proguard-rules.pro

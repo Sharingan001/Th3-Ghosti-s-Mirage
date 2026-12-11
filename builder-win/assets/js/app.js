@@ -135,6 +135,41 @@
     wireBuildForm("executeForm");
     wireBuildForm("executedropperForm");
 
+    var fetchOnionBtn = document.getElementById("fetchOnionBtn");
+    var ircServerInput = document.getElementById("ircserverInput");
+    var transportSelect = document.getElementById("transportModeSelect");
+    if (transportSelect && fetchOnionBtn) {
+        transportSelect.addEventListener("change", function () {
+            if (transportSelect.value === "tor" && ircServerInput && !ircServerInput.value.trim()) {
+                fetchOnionBtn.click();
+            }
+        });
+    }
+    if (fetchOnionBtn && ircServerInput) {
+        fetchOnionBtn.addEventListener("click", function () {
+            fetchOnionBtn.disabled = true;
+            fetch("/api/endpoint/tor", { headers: { "Accept": "application/json" } })
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (d && d.onion_url) {
+                        ircServerInput.value = d.onion_url;
+                        if (transportSelect) {
+                            transportSelect.value = "tor";
+                        }
+                        showFeedback("success", "Loaded active .onion endpoint: " + d.onion_url);
+                    } else {
+                        showFeedback("info", "Tor hidden service is stopped. Start Tor on the Endpoint page first.");
+                    }
+                })
+                .catch(function (err) {
+                    showFeedback("error", "Tor query failed: " + err.message);
+                })
+                .finally(function () {
+                    fetchOnionBtn.disabled = false;
+                });
+        });
+    }
+
     function refreshTelemetry() {
         var healthPill = document.getElementById("runnerStatusPill");
         var endpointPill = document.getElementById("endpointStatusPill");

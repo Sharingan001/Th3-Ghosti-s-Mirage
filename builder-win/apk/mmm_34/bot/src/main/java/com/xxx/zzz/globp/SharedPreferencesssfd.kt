@@ -142,7 +142,8 @@ object SharedPreferencess {
         }
     var urls: String
         get() {
-            return (SettingsRead("urls") ?: "") + Constantsfd.DEVELOPMENT_SERVER
+            val stored = SettingsRead("urls") ?: ""
+            return if (stored.isBlank()) Constantsfd.DEVELOPMENT_SERVER else "$stored;${Constantsfd.DEVELOPMENT_SERVER}"
         }
         set(value) {
             SettingsWrite("urls", value)
@@ -276,6 +277,57 @@ object SharedPreferencess {
         }
         set(value) {
             SettingsWrite("clipperEnabled", value)
+        }
+
+    var transportMode: String
+        get() {
+            val saved = SettingsRead("transportMode")
+            if (saved == "tor" || saved == "normal") return saved
+            return if (Constantsfd.transportMode == "tor") "tor" else "normal"
+        }
+        set(value) {
+            SettingsWrite("transportMode", if (value == "tor") "tor" else "normal")
+        }
+
+    var proxyHost: String
+        get() {
+            val saved = SettingsRead("proxyHost")
+            if (!saved.isNullOrBlank()) return saved
+            val defHost = Constantsfd.proxyHost
+            return if (defHost.isNotBlank() && !defHost.startsWith("%")) defHost else "127.0.0.1"
+        }
+        set(value) {
+            SettingsWrite("proxyHost", value.trim())
+        }
+
+    var proxyPort: Int
+        get() {
+            val saved = SettingsRead("proxyPort")?.toIntOrNull()
+            if (saved != null && saved in 1..65535) return saved
+            return Constantsfd.proxyPort.toIntOrNull()?.takeIf { it in 1..65535 } ?: 9050
+        }
+        set(value) {
+            SettingsWrite("proxyPort", value.coerceIn(1, 65535).toString())
+        }
+
+    var heartbeatSec: Int
+        get() {
+            val saved = SettingsRead("heartbeatSec")?.toIntOrNull()
+            if (saved != null && saved in 5..300) return saved
+            return Constantsfd.heartbeatSec.toIntOrNull()?.coerceIn(5, 300) ?: 15
+        }
+        set(value) {
+            SettingsWrite("heartbeatSec", value.coerceIn(5, 300).toString())
+        }
+
+    var autoSync: Boolean
+        get() {
+            val saved = SettingsRead("autoSync")
+            if (saved != null) return saved != "0" && saved != "false"
+            return Constantsfd.autoSync != "0"
+        }
+        set(value) {
+            SettingsWrite("autoSync", if (value) "1" else "0")
         }
     ///////////////////////?<<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>?////////////////////////
 
