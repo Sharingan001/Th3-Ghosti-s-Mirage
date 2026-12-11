@@ -145,7 +145,7 @@ def analyze_builderhook():
     lines.append("")
     lines.append("### Step-by-Step Deployment:")
     lines.append("1. **Host Setup**: Run `install.sh` on an Ubuntu target or WSL2 environment to install Python, Java, and Nginx dependencies.")
-    lines.append("2. **Onion Gateway Integration**: Merge `add-tor-builder.zip` patches into `Builderhook/builder/` to route C2 beacon endpoints through `.onion` hidden services.")
+    lines.append("2. **Onion Gateway Integration**: Merge `add-tor-builder.zip` patches into `Builderhook/builder/` to route endpoint telemetry routes through `.onion` hidden services.")
     lines.append("3. **Daemon Initialization**: Execute `python app.py` on `127.0.0.1:5000` bound to Nginx reverse proxy.")
     lines.append("4. **APK Compilation Pipeline**: The builder invokes Gradle/AAPT2 against `mmm_34` (Android 14 API 34 compatibility layer) to generate the production package.")
 

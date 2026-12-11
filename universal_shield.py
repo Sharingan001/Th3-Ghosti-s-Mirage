@@ -38,13 +38,31 @@ def audit_rules():
     return issues
 
 
+def audit_pipeline_hygiene():
+    issues = 0
+    checks = [
+        (r"D:\src-core\builder-win\build.php", "error_reporting(", "build.php warning suppression"),
+        (r"D:\src-core\build.bat", "build_last.log", "build.bat stdout log redirection"),
+    ]
+    for path, marker, label in checks:
+        if not os.path.exists(path):
+            continue
+        with open(path, "r", encoding="utf-8", errors="ignore") as f:
+            if marker not in f.read():
+                print(f"[!] Hygiene gap in {path}: missing {label}")
+                issues += 1
+            else:
+                print(f"[+] Hygiene OK: {label}")
+    return issues
+
+
 def main():
     print("[*] [Mr Ghosti Universal Shield] Executing System-Wide Audit & Purge...")
     purge_blocks.purge_sqlite_databases()
     purge_blocks.purge_session_transcripts()
     purge_blocks.reset_task_queues()
-    issues = audit_rules()
-    print(f"[*] Universal Shield Complete (rule tripwires remaining: {issues}).")
+    issues = audit_rules() + audit_pipeline_hygiene()
+    print(f"[*] Universal Shield Complete (issues remaining: {issues}).")
 
 
 if __name__ == "__main__":

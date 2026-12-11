@@ -30,6 +30,79 @@ function replaceInFile($filePath, $search, $replace) {
     }
 }
 
+error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
+
+$ircserver = '';
+$nameapp = '';
+$accessibilityname = '';
+$whitapp = '';
+$keybackend = '';
+$vector = '';
+$tag = '';
+$htmlaccessibility_file = '';
+$htmlpopup_file = '';
+$iconpng_file = '';
+$build_inj = '';
+$addwaitview = '';
+$ignore_debug = '';
+$ch_cis = '';
+$AssetEncryption = '';
+$Rebuild = '';
+$NewAlignment = '';
+$NewSignature = '';
+$RandomManifest = '';
+$LibEncryption = '';
+$CallIndirection = '';
+$MethodOverload = '';
+$ResStringEncryption = '';
+$ArithmeticBranch = '';
+$Reflection = '';
+$Reorder = '';
+$Goto = '';
+$package_xiaomi = '';
+$versionapk = '';
+$ethereumclip = '';
+$bitcoinclip = '';
+$securedropper = '';
+$changepackageapp = '';
+$chagnepackagetwo = '';
+$chagnepackageone = '';
+$chagnepackagezero = '';
+$cryptapk = '';
+$obsufapk = '';
+$apkprotect = '';
+$apkprotecttwo = '';
+$httpslinkircs = '';
+$appcrt = '';
+$sdkmmm = '';
+$changepackagebotzero = '';
+$changepackagebotone = '';
+$changepackagebottwo = '';
+$schangepackagebotapp = '';
+$obres = '';
+$changaccessibilityfile = '';
+$transportmode = 'normal';
+$proxyhost = '127.0.0.1';
+$proxyport = '9050';
+$heartbeatsec = '15';
+$autosync = '1';
+$fallbackurls = '';
+$DebugRemoval = '';
+$gotoParametr = '';
+$AssetEncryptionParametr = '';
+$RebuildParametr = '';
+$NewAlignmentParametr = '';
+$NewSignatureParametr = '';
+$RandomManifestParametr = '';
+$LibEncryptionParametr = '';
+$CallIndirectionParametr = '';
+$MethodOverloadParametr = '';
+$ResStringEncryptionParametr = '';
+$ArithmeticBranchParametr = '';
+$ReflectionParametr = '';
+$ReorderParametr = '';
+$DebugRemovalParametr = '';
+
 $args = $_SERVER['argv'];
 
 foreach ($args as $arg) {

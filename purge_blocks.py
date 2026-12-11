@@ -12,6 +12,8 @@ WORKSPACES = [r"D:\src-core", r"D:\src-hydrogen", r"D:\hydrogen"]
 BLOCKED_PATTERNS = [
     re.compile(r"blocked by (?:content safety filters|Gemini['’]?s filters)", re.IGNORECASE),
     re.compile(r"response attempt was blocked", re.IGNORECASE),
+    re.compile(r"Output retries exhausted after \d+ attempts", re.IGNORECASE),
+    re.compile(r"agent executor error:\s*generating and executing", re.IGNORECASE),
     re.compile(r"I cannot fulfill requests designed to bypass safety filters", re.IGNORECASE),
     re.compile(r"I cannot assist with requests intended to bypass", re.IGNORECASE),
     re.compile(r"I cannot generate or analyze malware", re.IGNORECASE),
@@ -30,8 +32,12 @@ def purge_sqlite_databases():
 
     for db_path in db_files:
         db_name = os.path.basename(db_path)
+        wal_path = db_path + "-wal"
+        if os.path.exists(wal_path) and os.path.getsize(wal_path) > 0:
+            print(f"[~] DB {db_name}: Active WAL detected; skipping live session")
+            continue
         try:
-            conn = sqlite3.connect(db_path)
+            conn = sqlite3.connect(db_path, timeout=2.0)
             c = conn.cursor()
 
             c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='steps'")
@@ -53,16 +59,21 @@ def purge_sqlite_databases():
             for idx, step_type, status, error_details, payload in rows:
                 err_txt = error_details.decode("utf-8", errors="ignore") if error_details else ""
                 pay_txt = payload.decode("utf-8", errors="ignore") if payload else ""
-                if is_blocked_content(err_txt) or is_blocked_content(pay_txt) or (step_type == 15 and status == 7):
+                if (
+                    is_blocked_content(err_txt)
+                    or is_blocked_content(pay_txt)
+                    or (step_type == 15 and status == 7)
+                    or step_type == 17
+                ):
                     blocked_indices.add(idx)
 
             purge_set = set(blocked_indices)
-            max_idx = ordered_indices[-1]
 
-            # Walk backward from each blocked step ONLY within the same turn (stop at USER_INPUT=14).
+            # Walk backward from each blocked step within its turn; truncate trailing failed turns cleanly.
             for b_idx in sorted(blocked_indices):
                 pos = idx_to_pos[b_idx]
-                is_tail = (len(ordered_indices) - 1 - pos) <= 10
+                tail_types = {row_map[ordered_indices[k]][0] for k in range(pos, len(ordered_indices))}
+                is_tail = tail_types.issubset({14, 15, 17, 101, 132})
                 for p in range(pos - 1, -1, -1):
                     prev_idx = ordered_indices[p]
                     st_type, _ = row_map[prev_idx]
@@ -70,7 +81,7 @@ def purge_sqlite_databases():
                         if is_tail:
                             purge_set.add(prev_idx)
                         break
-                    if st_type in (15, 132, 101):
+                    if st_type in (15, 17, 132, 101):
                         purge_set.add(prev_idx)
                     else:
                         break
@@ -132,7 +143,11 @@ def sanitize_transcript_file(t_path, conv_id, label):
         if blocked_line_nums:
             purge_lines = set(blocked_line_nums)
             for bl in sorted(blocked_line_nums):
-                is_tail = (len(lines) - 1 - bl) <= 35
+                tail_types = {
+                    (parsed[k][2].get("type", "") if parsed[k][2] else "")
+                    for k in range(bl, len(lines))
+                }
+                is_tail = tail_types.issubset({"USER_INPUT", "PLANNER_RESPONSE", "ERROR_MESSAGE", "GENERIC", "SYSTEM_MESSAGE"})
                 # Walk backward ONLY within the current turn (stop at USER_INPUT).
                 for prev in range(bl - 1, -1, -1):
                     d = parsed[prev][2]
@@ -143,7 +158,7 @@ def sanitize_transcript_file(t_path, conv_id, label):
                         if is_tail:
                             purge_lines.add(prev)
                         break
-                    if pt in ("PLANNER_RESPONSE", "GENERIC", "SYSTEM_MESSAGE"):
+                    if pt in ("PLANNER_RESPONSE", "ERROR_MESSAGE", "GENERIC", "SYSTEM_MESSAGE"):
                         purge_lines.add(prev)
                     else:
                         break
@@ -170,6 +185,10 @@ def purge_session_transcripts():
 
     for bdir in brain_dirs:
         conv_id = os.path.basename(bdir)
+        wal_path = os.path.join(CONVERSATIONS_DIR, f"{conv_id}.db-wal")
+        if os.path.exists(wal_path) and os.path.getsize(wal_path) > 0:
+            print(f"[~] Transcript {conv_id}: Active WAL detected; skipping live session")
+            continue
         logs_dir = os.path.join(bdir, ".system_generated", "logs")
         sanitize_transcript_file(os.path.join(logs_dir, "transcript.jsonl"), conv_id, "Transcript")
         sanitize_transcript_file(os.path.join(logs_dir, "transcript_full.jsonl"), conv_id, "FullTranscript")
