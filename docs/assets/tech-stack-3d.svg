@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" role="img" aria-label="Th3 Ghosti'S Mirage 3D Layered Technology Stack">
+  <defs>
+    <linearGradient id="stackBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070e"/>
+      <stop offset="100%" stop-color="#0b1124"/>
+    </linearGradient>
+    <linearGradient id="layer1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="layer2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="layer3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="layer4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#39ff14" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1160" height="520" rx="16" fill="url(#stackBg)" stroke="#00f0ff" stroke-opacity="0.22"/>
+  <text x="36" y="38" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2">
+    3D INFRASTRUCTURE STACK // FOUR ISOLATED ARCHITECTURAL LAYERS
+  </text>
+
+  <!-- Isometric Stack Planes (Left) + Detailed Role Cards (Right) -->
+  <!-- Layer 1: UI / Presentation -->
+  <g transform="translate(52,82)">
+    <polygon points="180,0 380,46 200,92 0,46" fill="url(#layer1)" stroke="#00f0ff" stroke-width="1.6"/>
+    <polygon points="0,46 200,92 200,108 0,62" fill="#072235" stroke="#00f0ff" stroke-opacity="0.6"/>
+    <polygon points="200,92 380,46 380,62 200,108" fill="#0b2f48" stroke="#00f0ff" stroke-opacity="0.6"/>
+    <text x="115" y="51" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">L1 · PRESENTATION</text>
+  </g>
+  <g transform="translate(476,72)">
+    <rect width="644" height="88" rx="10" fill="#0c1528" stroke="#00f0ff" stroke-opacity="0.55"/>
+    <text x="18" y="26" fill="#00f0ff" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">LAYER 1 // KINETIC UI &amp; OPERATIONS CONSOLE</text>
+    <text x="18" y="49" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">HTML5 Jinja2 Templates (11 views) · CSS3 Glassmorphism (mirage.css, app.css) · Vanilla JS (mirage.js, app.js, clients.js)</text>
+    <text x="18" y="71" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Zero external JS frameworks · 28-particle capped trail · Sandboxed srcdoc injection preview</text>
+  </g>
+
+  <!-- Layer 2: Application & Crypto Server -->
+  <g transform="translate(52,184)">
+    <polygon points="180,0 380,46 200,92 0,46" fill="url(#layer2)" stroke="#a855f7" stroke-width="1.6"/>
+    <polygon points="0,46 200,92 200,108 0,62" fill="#1b1034" stroke="#a855f7" stroke-opacity="0.6"/>
+    <polygon points="200,92 380,46 380,62 200,108" fill="#251647" stroke="#a855f7" stroke-opacity="0.6"/>
+    <text x="108" y="51" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">L2 · CONTROL &amp; CRYPTO</text>
+  </g>
+  <g transform="translate(476,174)">
+    <rect width="644" height="88" rx="10" fill="#12122a" stroke="#a855f7" stroke-opacity="0.55"/>
+    <text x="18" y="26" fill="#c084fc" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">LAYER 2 // PYTHON CONTROL PLANE &amp; AES-256-CBC CODEC</text>
+    <text x="18" y="49" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Python 3.10+ · Flask 3+ · Waitress 3+ WSGI (:3001) · ThreadingHTTPServer (:8443) · PyCryptodome · Requests + PySocks</text>
+    <text x="18" y="71" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Werkzeug PBKDF2/scrypt auth · Schema-validated inputs · Engine.IO v3 framing · 20s session reaper</text>
+  </g>
+
+  <!-- Layer 3: Build & Privacy Transport -->
+  <g transform="translate(52,286)">
+    <polygon points="180,0 380,46 200,92 0,46" fill="url(#layer3)" stroke="#ff2a6d" stroke-width="1.6"/>
+    <polygon points="0,46 200,92 200,108 0,62" fill="#280d22" stroke="#ff2a6d" stroke-opacity="0.6"/>
+    <polygon points="200,92 380,46 380,62 200,108" fill="#3a122f" stroke="#ff2a6d" stroke-opacity="0.6"/>
+    <text x="104" y="51" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">L3 · BUILD &amp; TOR BRIDGE</text>
+  </g>
+  <g transform="translate(476,276)">
+    <rect width="644" height="88" rx="10" fill="#1a1024" stroke="#ff2a6d" stroke-opacity="0.55"/>
+    <text x="18" y="26" fill="#ff7ca3" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">LAYER 3 // WSL2 COMPILATION &amp; TOR HIDDEN SERVICE</text>
+    <text x="18" y="49" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Windows Batch CLI (build.bat) · WSL2 Ubuntu-24.04 · PHP CLI (build.php, dropper.php) · OpenJDK 17 · Android SDK 34 · Tor v3</text>
+    <text x="18" y="71" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">apktool 2.6.1 · zipalign + apksigner (V1/V2/V3) · Obfuscapk / APKProtect · .onion:80 -&gt; 127.0.0.1:8443</text>
+  </g>
+
+  <!-- Layer 4: Android Client Runtime -->
+  <g transform="translate(52,388)">
+    <polygon points="180,0 380,46 200,92 0,46" fill="url(#layer4)" stroke="#39ff14" stroke-width="1.6"/>
+    <polygon points="0,46 200,92 200,108 0,62" fill="#09241a" stroke="#39ff14" stroke-opacity="0.6"/>
+    <polygon points="200,92 380,46 380,62 200,108" fill="#0e3325" stroke="#39ff14" stroke-opacity="0.6"/>
+    <text x="108" y="51" fill="#ffffff" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">L4 · ANDROID RUNTIME</text>
+  </g>
+  <g transform="translate(476,378)">
+    <rect width="644" height="88" rx="10" fill="#0b1d1c" stroke="#39ff14" stroke-opacity="0.55"/>
+    <text x="18" y="26" fill="#39ff14" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">LAYER 4 // ANDROID TARGET MODULES (mmm_34 / mmm_32 / mmm_28)</text>
+    <text x="18" y="49" fill="#e2e8f0" font-family="Segoe UI, system-ui, sans-serif" font-size="12.5">Kotlin 1.6.21 · AGP 7.4.2 · Coroutines 1.6.4 · WorkManager 2.8.1 · Bundled OkHttp3 + Engine.IO + Gson</text>
+    <text x="18" y="71" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="11">Dual-mode transport (Direct HTTP/WS &amp; Tor SOCKS5 remote DNS) · R8 minify + resource shrinking</text>
+  </g>
+
+  <!-- Vertical Spine Connectors -->
+  <line x1="252" y1="192" x2="252" y2="210" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="252" y1="294" x2="252" y2="312" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="252" y1="396" x2="252" y2="414" stroke="#ff2a6d" stroke-width="1.5" stroke-dasharray="3 3"/>
+</svg>

@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Th3 Ghosti'S Mirage 3D Isometric System Architecture">
+  <defs>
+    <linearGradient id="bg3d" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#04060d"/>
+      <stop offset="50%" stop-color="#0a1022"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <pattern id="isoGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00f0ff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="slabCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d233a" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#091526" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="slabPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1338" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#100b22" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="slabPink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a0f24" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#150815" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="slabGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b2820" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#071713" stop-opacity="0.95"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#00f0ff"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#a855f7"/>
+    </marker>
+    <marker id="arrPink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ff2a6d"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#39ff14"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="620" rx="16" fill="url(#bg3d)" stroke="#00f0ff" stroke-opacity="0.22"/>
+  <rect width="1200" height="620" rx="16" fill="url(#isoGrid)"/>
+
+  <!-- Atmospheric Glow -->
+  <circle cx="240" cy="140" r="180" fill="#00f0ff" fill-opacity="0.06"/>
+  <circle cx="960" cy="460" r="200" fill="#a855f7" fill-opacity="0.07"/>
+
+  <!-- Header -->
+  <text x="36" y="40" fill="#00f0ff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2">
+    3D ARCHITECTURE TOPOLOGY // OPERATOR PLANE -&gt; TRANSPORT BRIDGE -&gt; ANDROID &amp; WSL2 BUILD ENGINE
+  </text>
+
+  <!-- TIER 1 (TOP LEFT): OPERATOR WEB CONSOLE -->
+  <g transform="translate(46,74)">
+    <!-- 3D Extruded Bottom/Side Faces -->
+    <polygon points="14,16 344,16 330,28 0,28" fill="#00f0ff" fill-opacity="0.16" transform="translate(0,152)"/>
+    <polygon points="330,12 344,0 344,168 330,180" fill="#062236" stroke="#00f0ff" stroke-opacity="0.45"/>
+    <!-- Front Glassmorphic Face -->
+    <rect x="0" y="12" width="330" height="168" rx="10" fill="url(#slabCyan)" stroke="#00f0ff" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="0" y="12" width="330" height="32" rx="10" fill="#00f0ff" fill-opacity="0.14"/>
+    <text x="16" y="33" fill="#00f0ff" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">TIER 1 // MIRAGE WEB CONSOLE (:3001)</text>
+    <g fill="#d9e6f7" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
+      <text x="16" y="64" font-weight="700" fill="#ffffff">builder-win/app.py (Flask + Waitress)</text>
+      <text x="16" y="86">• 9 Console Views + Kinetic Glitch UI</text>
+      <text x="16" y="106">• Upload Validation (128 MiB Cap) &amp; Auth</text>
+      <text x="16" y="126">• Job Ring Buffer (maxlen=50, 1h TTL)</text>
+      <text x="16" y="146">• Tor Bridge API (/api/endpoint/tor)</text>
+      <text x="16" y="166" fill="#7dd3fc" font-family="ui-monospace, Menlo, monospace" font-size="11">mirage.css · mirage.js · app.js · clients.js</text>
+    </g>
+  </g>
+
+  <!-- TIER 2 (CENTER): ENDPOINT CONTROLLER + TOR BRIDGE -->
+  <g transform="translate(432,124)">
+    <polygon points="14,16 344,16 330,28 0,28" fill="#ff2a6d" fill-opacity="0.18" transform="translate(0,188)"/>
+    <polygon points="330,12 344,0 344,204 330,216" fill="#230b1f" stroke="#ff2a6d" stroke-opacity="0.45"/>
+    <rect x="0" y="12" width="330" height="204" rx="10" fill="url(#slabPink)" stroke="#ff2a6d" stroke-opacity="0.75" stroke-width="1.5"/>
+    <rect x="0" y="12" width="330" height="32" rx="10" fill="#ff2a6d" fill-opacity="0.16"/>
+    <text x="16" y="33" fill="#ff7ca3" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">TIER 2 // ENDPOINT CONTROLLER (:8443)</text>
+    <g fill="#e5d9eb" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
+      <text x="16" y="64" font-weight="700" fill="#ffffff">endpoint_server.py (WSL2 / Python)</text>
+      <text x="16" y="86">• Engine.IO v3 + HTTP /php/ Fallback</text>
+      <text x="16" y="106">• AES-256-CBC Symmetric Codec</text>
+      <text x="16" y="126">• Session Cap: 500 · TTL: 120s · Reaper: 20s</text>
+      <text x="16" y="146">• Policy Sync (Clipper, Transport, Heartbeat)</text>
+      <text x="16" y="166">• Tor v3 Onion Bridge (.onion:80 -&gt; :8443)</text>
+      <text x="16" y="186">• Rotating Log Engine (MAX_LOG_BYTES 2 MiB)</text>
+      <text x="16" y="204" fill="#f9a8d4" font-family="ui-monospace, Menlo, monospace" font-size="11">/var/lib/mirage-tor/hs · SOCKS5 :9050</text>
+    </g>
+  </g>
+
+  <!-- TIER 3A (TOP RIGHT): ANDROID CLIENT -->
+  <g transform="translate(822,74)">
+    <polygon points="14,16 344,16 330,28 0,28" fill="#39ff14" fill-opacity="0.16" transform="translate(0,152)"/>
+    <polygon points="330,12 344,0 344,168 330,180" fill="#092116" stroke="#39ff14" stroke-opacity="0.45"/>
+    <rect x="0" y="12" width="330" height="168" rx="10" fill="url(#slabGreen)" stroke="#39ff14" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="0" y="12" width="330" height="32" rx="10" fill="#39ff14" fill-opacity="0.14"/>
+    <text x="16" y="33" fill="#39ff14" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">TIER 3 // ANDROID CLIENT (mmm_34)</text>
+    <g fill="#d8f0e2" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
+      <text x="16" y="64" font-weight="700" fill="#ffffff">Kotlin Runtime (SDK 28–34 / Android 8–16)</text>
+      <text x="16" y="86">• IOSocketyt.kt: Socket.IO + Proxy Switch</text>
+      <text x="16" y="106">• apiRequestHttpNm.kt: OkHttpClientza SOCKS5</text>
+      <text x="16" y="126">• CommandServicedas.kt: hbTicks + autoSync</text>
+      <text x="16" y="146">• AccessibilityServiceQ.kt: UI + Clipper</text>
+      <text x="16" y="166" fill="#86efac" font-family="ui-monospace, Menlo, monospace" font-size="11">settransport · setheartbeat · getdevicehealth</text>
+    </g>
+  </g>
+
+  <!-- TIER 3B (BOTTOM LEFT): CLI & WSL2 GRADLE ORCHESTRATOR -->
+  <g transform="translate(46,356)">
+    <polygon points="14,16 344,16 330,28 0,28" fill="#a855f7" fill-opacity="0.18" transform="translate(0,176)"/>
+    <polygon points="330,12 344,0 344,192 330,204" fill="#170b2b" stroke="#a855f7" stroke-opacity="0.45"/>
+    <rect x="0" y="12" width="330" height="192" rx="10" fill="url(#slabPurple)" stroke="#a855f7" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="0" y="12" width="330" height="32" rx="10" fill="#a855f7" fill-opacity="0.16"/>
+    <text x="16" y="33" fill="#c084fc" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">BUILD ENGINE // build.bat + WSL2 GRADLE</text>
+    <g fill="#e5d9f7" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
+      <text x="16" y="64" font-weight="700" fill="#ffffff">build.bat + build.php + dropper.php</text>
+      <text x="16" y="86">• Prereq Bootstrap (Pip + WSL2 + rsync)</text>
+      <text x="16" y="106">• Normal Direct vs Tor .onion Profiles</text>
+      <text x="16" y="126">• Gradle Cap: -Xmx1280m, workers.max=2</text>
+      <text x="16" y="146">• Optional Obfuscapk / APKProtect / Dropper</text>
+      <text x="16" y="166">• V1/V2/V3 Signing via zipalign + apksigner</text>
+      <text x="16" y="186" fill="#d8b4fe" font-family="ui-monospace, Menlo, monospace" font-size="11">builder-win/output/apklist &amp; build_last.log</text>
+    </g>
+  </g>
+
+  <!-- TIER 4 (BOTTOM RIGHT): BOUNDED DISK STORAGE -->
+  <g transform="translate(822,356)">
+    <polygon points="14,16 344,16 330,28 0,28" fill="#3b82f6" fill-opacity="0.18" transform="translate(0,176)"/>
+    <polygon points="330,12 344,0 344,192 330,204" fill="#0b1730" stroke="#3b82f6" stroke-opacity="0.45"/>
+    <rect x="0" y="12" width="330" height="192" rx="10" fill="url(#slabCyan)" stroke="#3b82f6" stroke-opacity="0.7" stroke-width="1.5"/>
+    <rect x="0" y="12" width="330" height="32" rx="10" fill="#3b82f6" fill-opacity="0.16"/>
+    <text x="16" y="33" fill="#60a5fa" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">STORAGE PLANE // STATE &amp; DATASETS</text>
+    <g fill="#dbeafe" font-family="Segoe UI, system-ui, sans-serif" font-size="12">
+      <text x="16" y="64" font-weight="700" fill="#ffffff">File-Backed JSON + Artifact Store</text>
+      <text x="16" y="86">• clients_state.json (2s Debounced Flush)</text>
+      <text x="16" y="106">• client_data/&lt;uid&gt;/datasets.json</text>
+      <text x="16" y="126">• client_data/&lt;uid&gt;/artifacts/ (Media/Files)</text>
+      <text x="16" y="146">• client_data/_injections/&lt;pkg&gt;.json</text>
+      <text x="16" y="166">• endpoint_config.json + test_server.log</text>
+      <text x="16" y="186" fill="#93c5fd" font-family="ui-monospace, Menlo, monospace" font-size="11">users.txt · admins.txt · .secret_key</text>
+    </g>
+  </g>
+
+  <!-- CONNECTIONS -->
+  <!-- Console <-> Endpoint -->
+  <path d="M 390 175 L 430 198" fill="none" stroke="#00f0ff" stroke-width="2" marker-start="url(#arrCyan)" marker-end="url(#arrCyan)" filter="url(#neonGlow)"/>
+  <text x="378" y="162" fill="#00f0ff" font-family="ui-monospace, Menlo, monospace" font-size="10.5">HTTP Proxy</text>
+
+  <!-- Endpoint <-> Android -->
+  <path d="M 776 198 L 818 175" fill="none" stroke="#39ff14" stroke-width="2" marker-start="url(#arrGreen)" marker-end="url(#arrGreen)" filter="url(#neonGlow)"/>
+  <text x="760" y="162" fill="#39ff14" font-family="ui-monospace, Menlo, monospace" font-size="10.5">WS / Tor .onion</text>
+
+  <!-- Console -> Build Engine -->
+  <path d="M 210 264 L 210 352" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrPurple)" filter="url(#neonGlow)"/>
+  <text x="220" y="314" fill="#c084fc" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Isolated Job</text>
+
+  <!-- Build Engine -> Android APK -->
+  <path d="M 390 462 L 600 462 L 600 356 L 985 356 L 985 268" fill="none" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrPurple)"/>
+  <text x="488" y="452" fill="#d8b4fc" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Signed APK Output (mmm_34 / mmm_32 / mmm_28)</text>
+
+  <!-- Endpoint -> Storage -->
+  <path d="M 624 340 L 624 410 L 818 410" fill="none" stroke="#ff2a6d" stroke-width="2" marker-end="url(#arrPink)"/>
+  <text x="642" y="398" fill="#f9a8d4" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Offload Heavy Datasets</text>
+</svg>

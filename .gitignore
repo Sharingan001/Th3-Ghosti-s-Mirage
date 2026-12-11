@@ -38,3 +38,11 @@ builder-win/templates/assets/
 # Temporary scratch / OS artifacts
 .DS_Store
 Thumbs.db
+
+# Local operator task queue & workspace recovery tools (kept locally, excluded from GitHub repo)
+r.txt
+r.xml
+purge_blocks.py
+purge_blocks.bat
+universal_shield.py
+universal_shield.bat
